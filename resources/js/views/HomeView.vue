@@ -315,10 +315,10 @@ onUnmounted(() => {
             <div class="max-w-[1000px] mx-auto px-5 sm:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16">
                 <div class="max-w-3xl">
                     <h1 class="font-serif text-4xl sm:text-6xl leading-[1.08] tracking-tight text-white mb-5">
-                        Sistem kerja yang rapi, mengikuti cara tim Anda bekerja.
+                        Bangun sistem digital yang tepat untuk bisnis Anda.
                     </h1>
                     <p class="text-base text-white/70 leading-relaxed max-w-xl mb-7">
-                        Aplikasi siap pakai maupun kustom lintas perangkat—jelas perannya, nyaman dipakai sehari-hari, tanpa fitur berlebihan.
+                        Solusi digital untuk kebutuhan bisnis dan operasional. Pilih aplikasi yang siap digunakan atau kembangkan sistem yang dirancang khusus mengikuti kebutuhan Anda.
                     </p>
                     <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
                         <a href="#produk" class="px-6 py-3 rounded-lg bg-amberAccent hover:bg-amber-600 text-white transition">
@@ -337,7 +337,7 @@ onUnmounted(() => {
                 <div>
                     <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white">Katalog Produk</h2>
                     <p class="text-sm text-muted dark:text-white/70 mt-1.5">
-                        Pilih aplikasi siap pakai atau sesuaikan dengan alur kerja tim Anda.
+                        Aplikasi siap pakai dan solusi digital sesuai kebutuhan Anda.
                     </p>
                 </div>
                 <router-link to="/produk" class="shrink-0 text-sm font-semibold text-amberAccent hover:underline mt-2 whitespace-nowrap">
@@ -457,7 +457,7 @@ onUnmounted(() => {
                 <div>
                     <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white">Layanan Online</h2>
                     <p class="text-sm text-muted dark:text-white/70 mt-1.5">
-                        Alat dan aplikasi berbasis web yang bisa langsung digunakan, tersedia versi gratis maupun berlangganan.
+                        Alat dan aplikasi web yang praktis, gratis maupun berlangganan.
                     </p>
                 </div>
                 <router-link to="/layanan" class="shrink-0 text-sm font-semibold text-amberAccent hover:underline mt-2 whitespace-nowrap">
@@ -513,7 +513,7 @@ onUnmounted(() => {
                 <div>
                     <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white">Ulasan Pelanggan</h2>
                     <p class="text-sm text-muted dark:text-white/70 mt-1.5">
-                        Cerita singkat dari tim dan instansi yang telah menggunakan solusi kami.
+                        Pengalaman nyata pengguna produk dan layanan Projekrisk.
                     </p>
                 </div>
             </div>
@@ -555,7 +555,7 @@ onUnmounted(() => {
                     <div class="lg:col-span-4">
                         <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white mb-3">Pertanyaan Umum</h2>
                         <p class="text-sm text-muted dark:text-white/70 leading-relaxed">
-                            Jawaban singkat seputar pemesanan, kustomisasi, dan penggunaan layanan online kami.
+                            Informasi seputar produk, pemesanan, dan layanan Projekrisk.
                         </p>
                     </div>
 

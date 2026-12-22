@@ -195,7 +195,7 @@ onUnmounted(() => {
                             Katalog Produk
                         </h1>
                         <p class="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
-                            Pilih aplikasi siap pakai atau sesuaikan dengan alur kerja tim Anda.
+                            Aplikasi siap pakai dan solusi digital sesuai kebutuhan Anda.
                         </p>
                     </div>
                     <span class="text-xs font-medium text-white/65 shrink-0">

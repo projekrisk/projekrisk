@@ -223,7 +223,7 @@ onUnmounted(() => {
                             Layanan Online
                         </h1>
                         <p class="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
-                            Alat dan aplikasi berbasis web yang bisa langsung digunakan, tersedia versi gratis maupun berlangganan.
+                            Alat dan aplikasi web yang praktis, gratis maupun berlangganan.
                         </p>
                     </div>
                     <span class="text-xs font-medium text-white/65 shrink-0">

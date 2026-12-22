@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,9 @@
     <!-- Google Fonts: DM Serif Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -40,10 +43,12 @@
             color: #111827;
             -webkit-font-smoothing: antialiased;
         }
+
         html.dark body {
             background-color: #0B1410;
             color: #F3F4F6;
         }
+
         .line-input {
             background: transparent;
             border: 0;
@@ -52,23 +57,40 @@
             border-radius: 0;
             transition: border-color 0.2s ease;
         }
+
         .line-input:focus {
             outline: none;
             border-bottom-color: #D97706;
         }
+
         html.dark .line-input {
             border-bottom-color: rgba(255, 255, 255, 0.2);
             color: #F3F4F6;
         }
+
         /* Transisi Halus Modal & Bottom Sheet */
         @keyframes modalFadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
+
         @keyframes modalPanelUp {
-            from { opacity: 0; transform: translateY(20px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
+
         #mobile-search-modal.flex,
         #cart-modal.flex,
         #wishlist-modal.flex,
@@ -76,21 +98,32 @@
         #preview-modal.flex {
             animation: modalFadeIn 0.22s ease-out forwards;
         }
-        #mobile-search-modal.flex > div,
-        #cart-modal.flex > div,
-        #wishlist-modal.flex > div,
-        #order-modal.flex > div,
-        #preview-modal.flex > div {
+
+        #mobile-search-modal.flex>div,
+        #cart-modal.flex>div,
+        #wishlist-modal.flex>div,
+        #order-modal.flex>div,
+        #preview-modal.flex>div {
             animation: modalPanelUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
         /* Transisi Halus Toast */
         @keyframes toastSlideUp {
-            from { opacity: 0; transform: translateY(10px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
+
         #toast:not(.hidden) {
             animation: toastSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
         /* Transisi Halus Akordeon FAQ */
         .faq-body {
             display: grid;
@@ -98,22 +131,27 @@
             transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease;
             opacity: 0;
         }
+
         .faq-item[data-open="true"] .faq-body {
             grid-template-rows: 1fr;
             opacity: 1;
         }
+
         .faq-inner {
             overflow: hidden;
         }
+
         .faq-item[data-open="true"] .faq-icon {
             transform: rotate(45deg);
         }
     </style>
 </head>
+
 <body class="font-sans selection:bg-amberAccent selection:text-white pb-20 md:pb-0 transition-colors duration-200">
 
     <!-- Header Full-Width (Background Forest Hijau Gelap Solid, sama dengan Hero) -->
-    <header id="main-header" class="sticky top-0 z-40 w-full bg-forest border-b border-white/10 transition-transform duration-300 ease-in-out">
+    <header id="main-header"
+        class="sticky top-0 z-40 w-full bg-forest border-b border-white/10 transition-transform duration-300 ease-in-out">
         <!-- Baris Utama Header -->
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <!-- Brand -->
@@ -128,7 +166,8 @@
                 <button type="submit" aria-label="Cari produk"
                     class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-amberAccent transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
                     </svg>
                 </button>
             </form>
@@ -139,40 +178,50 @@
                 <button type="button" id="theme-toggle-btn" aria-label="Ubah tema gelap/terang"
                     class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
                     <!-- Ikon Bulan (Light Mode) -->
-                    <svg id="theme-icon-dark" class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                    <svg id="theme-icon-dark" class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor"
+                        stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
                     </svg>
                     <!-- Ikon Matahari (Dark Mode) -->
-                    <svg id="theme-icon-light" class="w-[18px] h-[18px] shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    <svg id="theme-icon-light" class="w-[18px] h-[18px] shrink-0 hidden" fill="none"
+                        stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4" />
+                        <path stroke-linecap="round"
+                            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
                     </svg>
                 </button>
 
                 <!-- Ikon Wishlist (Desktop) -->
                 <button type="button" id="wishlist-header-btn" aria-label="Lihat wishlist"
                     class="hidden md:flex relative w-10 h-10 rounded-full border border-white/15 items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
-                    <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
-                    <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
+                    <span id="wishlist-badge"
+                        class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
                 </button>
 
                 <!-- Ikon Keranjang (Desktop) -->
                 <button type="button" id="cart-header-btn" aria-label="Lihat keranjang"
                     class="hidden md:flex relative w-10 h-10 rounded-full border border-white/15 items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
-                    <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 11H5L6 8z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 8a3 3 0 0 1 6 0"/>
+                    <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 11H5L6 8z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 8a3 3 0 0 1 6 0" />
                     </svg>
-                    <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amberAccent text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
+                    <span id="cart-badge"
+                        class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amberAccent text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
                 </button>
 
                 <!-- Tombol Burger Sidebar (Mobile di sebelah kanan) -->
                 <button type="button" id="open-sidebar-btn" aria-label="Buka menu"
                     class="md:hidden w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                 </button>
             </div>
@@ -191,45 +240,63 @@
     </header>
 
     <!-- Overlay & Sidebar Navigasi Mobile (Dari Kiri) -->
-    <div id="sidebar-overlay" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs md:hidden transition-opacity duration-300"></div>
-    <aside id="mobile-sidebar" class="fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] bg-white dark:bg-forest border-r border-line dark:border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+    <div id="sidebar-overlay"
+        class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs md:hidden transition-opacity duration-300"></div>
+    <aside id="mobile-sidebar"
+        class="fixed top-0 left-0 z-50 h-full w-72 max-w-[82vw] bg-white dark:bg-forest border-r border-line dark:border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
         <div class="h-16 px-5 border-b border-line dark:border-white/10 flex items-center justify-between">
-            <span class="font-serif text-xl text-pine dark:text-white">Projekrisk<span class="text-amberAccent">.</span></span>
+            <span class="font-serif text-xl text-pine dark:text-white">Projekrisk<span
+                    class="text-amberAccent">.</span></span>
             <button type="button" id="close-sidebar-btn" aria-label="Tutup menu"
                 class="w-9 h-9 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
         <nav class="p-4 flex flex-col gap-1.5 text-sm font-medium text-pine dark:text-white/90">
-            <a href="#produk" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
-                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            <a href="#produk"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
+                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 6a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                 </svg>
                 <span>Katalog Produk</span>
             </a>
-            <a href="#layanan" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
-                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+            <a href="#layanan"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
+                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                 </svg>
                 <span>Layanan Online</span>
             </a>
-            <a href="#pesan" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
-                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l1.3-3.9A7.96 7.96 0 014 12a8 8 0 1116 0 8 8 0 01-8 8 7.96 7.96 0 01-3.9-1L4 20z"/>
+            <a href="#pesan"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
+                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M8 10h8M8 14h5m-9 6l1.3-3.9A7.96 7.96 0 014 12a8 8 0 1116 0 8 8 0 01-8 8 7.96 7.96 0 01-3.9-1L4 20z" />
                 </svg>
                 <span>Pesan Kustom</span>
             </a>
-            <a href="#ulasan" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
-                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 00-.364-1.118L2.98 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.96z"/>
+            <a href="#ulasan"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
+                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 00-.364-1.118L2.98 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.96z" />
                 </svg>
                 <span>Ulasan Pelanggan</span>
             </a>
-            <a href="#faq" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
-                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            <a href="#faq"
+                class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-soft dark:hover:bg-white/10 transition">
+                <svg class="w-5 h-5 text-muted dark:text-white/60 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>Pertanyaan Umum</span>
             </a>
@@ -237,31 +304,39 @@
     </aside>
 
     <!-- Bottom Navbar (Mobile: Cari, Wishlist, Keranjang) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 dark:bg-forest/95 backdrop-blur-md border-t border-line dark:border-white/10 grid grid-cols-3">
-        <button type="button" id="mobile-search-btn" class="flex flex-col items-center justify-center gap-1 text-pine dark:text-white/80 hover:text-amberAccent transition">
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 dark:bg-forest/95 backdrop-blur-md border-t border-line dark:border-white/10 grid grid-cols-3">
+        <button type="button" id="mobile-search-btn"
+            class="flex flex-col items-center justify-center gap-1 text-pine dark:text-white/80 hover:text-amberAccent transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
             </svg>
             <span class="text-[11px] font-medium">Cari</span>
         </button>
 
-        <button type="button" id="mobile-wishlist-btn" class="relative flex flex-col items-center justify-center gap-1 text-pine dark:text-white/80 hover:text-amberAccent transition">
+        <button type="button" id="mobile-wishlist-btn"
+            class="relative flex flex-col items-center justify-center gap-1 text-pine dark:text-white/80 hover:text-amberAccent transition">
             <div class="relative">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
-                <span id="mobile-wishlist-badge" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                <span id="mobile-wishlist-badge"
+                    class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </div>
             <span class="text-[11px] font-medium">Wishlist</span>
         </button>
 
-        <button type="button" id="mobile-cart-btn" class="relative flex flex-col items-center justify-center gap-1 text-pine dark:text-white/80 hover:text-amberAccent transition">
+        <button type="button" id="mobile-cart-btn"
+            class="relative flex flex-col items-center justify-center gap-1 text-pine dark:text-white/80 hover:text-amberAccent transition">
             <div class="relative">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 0 1 6 0"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 0 1 6 0" />
                 </svg>
-                <span id="mobile-cart-badge" class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-amberAccent text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                <span id="mobile-cart-badge"
+                    class="hidden absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-amberAccent text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </div>
             <span class="text-[11px] font-medium">Keranjang</span>
         </button>
@@ -272,16 +347,19 @@
         <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16">
             <div class="max-w-3xl">
                 <h1 class="font-serif text-4xl sm:text-6xl leading-[1.08] tracking-tight text-white mb-5">
-                    Sistem kerja yang rapi, mengikuti cara tim Anda bekerja.
+                    Teknologi yang memahami cara Anda bekerja.
                 </h1>
                 <p class="text-base text-white/70 leading-relaxed max-w-xl mb-7">
-                    Aplikasi siap pakai maupun kustom lintas perangkat—jelas perannya, nyaman dipakai sehari-hari, tanpa fitur berlebihan.
+                    Solusi digital untuk kebutuhan bisnis dan operasional. Pilih aplikasi yang siap digunakan atau
+                    kembangkan sistem yang dirancang khusus mengikuti kebutuhan Anda.
                 </p>
                 <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
-                    <a href="#produk" class="px-6 py-3 rounded-lg bg-amberAccent hover:bg-amber-600 text-white transition">
+                    <a href="#produk"
+                        class="px-6 py-3 rounded-lg bg-amberAccent hover:bg-amber-600 text-white transition">
                         Lihat Katalog
                     </a>
-                    <a href="#pesan" class="px-6 py-3 rounded-lg border border-white/25 text-white hover:border-amberAccent hover:text-amberAccent transition">
+                    <a href="#pesan"
+                        class="px-6 py-3 rounded-lg border border-white/25 text-white hover:border-amberAccent hover:text-amberAccent transition">
                         Pesan Kustom &rarr;
                     </a>
                 </div>
@@ -290,15 +368,17 @@
     </section>
 
     <!-- Katalog Produk (Paling Atas) -->
-    <section id="produk" class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12 border-t border-line dark:border-white/10">
+    <section id="produk"
+        class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12 border-t border-line dark:border-white/10">
         <div class="flex items-start justify-between gap-4 mb-7">
             <div>
                 <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white">Katalog Produk</h2>
                 <p class="text-sm text-muted dark:text-white/70 mt-1.5">
-                    Pilih aplikasi siap pakai atau sesuaikan dengan alur kerja tim Anda.
+                    Aplikasi siap pakai dan solusi digital sesuai kebutuhan Anda.
                 </p>
             </div>
-            <a href="#produk" id="reset-search-link" class="shrink-0 text-sm font-semibold text-amberAccent hover:underline mt-2 whitespace-nowrap">
+            <a href="#produk" id="reset-search-link"
+                class="shrink-0 text-sm font-semibold text-amberAccent hover:underline mt-2 whitespace-nowrap">
                 Semua Produk &rarr;
             </a>
         </div>
@@ -309,15 +389,18 @@
     </section>
 
     <!-- Layanan Online (Di Bawah Katalog Produk) -->
-    <section id="layanan" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 border-t border-line dark:border-white/10">
+    <section id="layanan"
+        class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 border-t border-line dark:border-white/10">
         <div class="flex items-start justify-between gap-4 mb-7">
             <div>
                 <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white">Layanan Online</h2>
                 <p class="text-sm text-muted dark:text-white/70 mt-1.5">
-                    Alat dan aplikasi berbasis web yang bisa langsung digunakan, tersedia versi gratis maupun berlangganan.
+                    Alat dan aplikasi berbasis web yang bisa langsung digunakan, tersedia versi gratis maupun
+                    berlangganan.
                 </p>
             </div>
-            <a href="#layanan" class="shrink-0 text-sm font-semibold text-amberAccent hover:underline mt-2 whitespace-nowrap">
+            <a href="#layanan"
+                class="shrink-0 text-sm font-semibold text-amberAccent hover:underline mt-2 whitespace-nowrap">
                 Semua Layanan &rarr;
             </a>
         </div>
@@ -335,22 +418,28 @@
                 <p class="text-sm text-muted dark:text-white/70 leading-relaxed mb-6">
                     Ceritakan singkat kebutuhan Anda. Formulir akan langsung menyiapkan pesan ke WhatsApp kami.
                 </p>
-                <div class="text-sm text-muted dark:text-white/70 space-y-2 border-t border-line dark:border-white/10 pt-4">
+                <div
+                    class="text-sm text-muted dark:text-white/70 space-y-2 border-t border-line dark:border-white/10 pt-4">
                     <p><span class="text-pine dark:text-white font-semibold">Cakupan:</span> Siap pakai &amp; kustom</p>
-                    <p><span class="text-pine dark:text-white font-semibold">Perangkat:</span> Web, desktop, &amp; mobile</p>
+                    <p><span class="text-pine dark:text-white font-semibold">Perangkat:</span> Web, desktop, &amp;
+                        mobile</p>
                 </div>
             </div>
 
-            <div class="lg:col-span-8 bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-6 sm:p-8 shadow-xs">
+            <div
+                class="lg:col-span-8 bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-6 sm:p-8 shadow-xs">
                 <form id="order-form" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label for="nama" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nama Lengkap *</label>
+                            <label for="nama" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nama
+                                Lengkap *</label>
                             <input type="text" id="nama" required placeholder="Budi Santoso"
                                 class="line-input w-full py-2.5 text-sm">
                         </div>
                         <div>
-                            <label for="instansi" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Usaha / Instansi</label>
+                            <label for="instansi"
+                                class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Usaha /
+                                Instansi</label>
                             <input type="text" id="instansi" placeholder="Toko Sinar Abadi"
                                 class="line-input w-full py-2.5 text-sm">
                         </div>
@@ -358,19 +447,24 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label for="wa" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nomor WhatsApp *</label>
+                            <label for="wa" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nomor
+                                WhatsApp *</label>
                             <input type="tel" id="wa" required placeholder="0812xxxxxxxx"
                                 class="line-input w-full py-2.5 text-sm">
                         </div>
                         <div>
-                            <label for="produk-pilihan" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Produk / Layanan</label>
+                            <label for="produk-pilihan"
+                                class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Produk /
+                                Layanan</label>
                             <input type="text" id="produk-pilihan" placeholder="RiskPOS / Kustom"
                                 class="line-input w-full py-2.5 text-sm">
                         </div>
                     </div>
 
                     <div>
-                        <label for="detail" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Kebutuhan &amp; Alur Kerja *</label>
+                        <label for="detail"
+                            class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Kebutuhan &amp; Alur
+                            Kerja *</label>
                         <textarea id="detail" rows="3" required
                             placeholder="Jelaskan singkat fitur utama dan siapa saja penggunanya..."
                             class="line-input w-full py-2.5 text-sm resize-none"></textarea>
@@ -388,28 +482,46 @@
     </section>
 
     <!-- Ulasan Pelanggan -->
-    <section id="ulasan" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18 border-t border-line dark:border-white/10">
+    <section id="ulasan"
+        class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18 border-t border-line dark:border-white/10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
             <div>
                 <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white">Ulasan Pelanggan</h2>
                 <p class="text-sm text-muted dark:text-white/70 mt-1.5">
-                    Cerita singkat dari tim dan instansi yang telah menggunakan solusi kami.
+                    Pengalaman nyata pengguna produk dan layanan Projekrisk.
                 </p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            <article class="bg-soft/70 dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <article
+                class="bg-soft/70 dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
                 <div>
                     <div class="flex items-center gap-1 text-amberAccent mb-3" aria-label="Rating 5 dari 5">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
                     </div>
                     <p class="text-sm text-pine dark:text-white/85 leading-relaxed">
-                        &ldquo;Sejak memakai RiskPOS, laporan penjualan harian di 2 cabang kami selesai otomatis. Kasir baru pun langsung paham dalam hitungan menit.&rdquo;
+                        &ldquo;Sejak memakai RiskPOS, laporan penjualan harian di 2 cabang kami selesai otomatis. Kasir
+                        baru pun langsung paham dalam hitungan menit.&rdquo;
                     </p>
                 </div>
                 <div class="pt-4 border-t border-line dark:border-white/10">
@@ -418,17 +530,34 @@
                 </div>
             </article>
 
-            <article class="bg-soft/70 dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <article
+                class="bg-soft/70 dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
                 <div>
                     <div class="flex items-center gap-1 text-amberAccent mb-3" aria-label="Rating 5 dari 5">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
                     </div>
                     <p class="text-sm text-pine dark:text-white/85 leading-relaxed">
-                        &ldquo;RiskBK sangat membantu guru BK mendokumentasikan catatan siswa dengan rapi dan aman. Dukungan timnya juga cepat saat kami butuh penyesuaian.&rdquo;
+                        &ldquo;RiskBK sangat membantu guru BK mendokumentasikan catatan siswa dengan rapi dan aman.
+                        Dukungan timnya juga cepat saat kami butuh penyesuaian.&rdquo;
                     </p>
                 </div>
                 <div class="pt-4 border-t border-line dark:border-white/10">
@@ -437,17 +566,34 @@
                 </div>
             </article>
 
-            <article class="bg-soft/70 dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <article
+                class="bg-soft/70 dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5">
                 <div>
                     <div class="flex items-center gap-1 text-amberAccent mb-3" aria-label="Rating 5 dari 5">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                                d="M10 15l-5.878 3.09 1.123-6.545L.49 6.91l6.572-.955L10 0l2.938 5.955 6.572.955-4.755 4.635 1.123 6.545z" />
+                        </svg>
                     </div>
                     <p class="text-sm text-pine dark:text-white/85 leading-relaxed">
-                        &ldquo;Selisih stok gudang berkurang drastis setelah pindah ke RiskStock. Tampilannya bersih dan mudah diakses staf dari ponsel maupun komputer.&rdquo;
+                        &ldquo;Selisih stok gudang berkurang drastis setelah pindah ke RiskStock. Tampilannya bersih dan
+                        mudah diakses staf dari ponsel maupun komputer.&rdquo;
                     </p>
                 </div>
                 <div class="pt-4 border-t border-line dark:border-white/10">
@@ -465,55 +611,79 @@
                 <div class="lg:col-span-4">
                     <h2 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white mb-3">Pertanyaan Umum</h2>
                     <p class="text-sm text-muted dark:text-white/70 leading-relaxed">
-                        Jawaban singkat seputar pemesanan, kustomisasi, dan penggunaan layanan online kami.
+                        Informasi seputar produk, pemesanan, dan layanan Projekrisk.
                     </p>
                 </div>
 
-                <div id="faq-list" class="lg:col-span-8 bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg divide-y divide-line dark:divide-white/10 overflow-hidden">
+                <div id="faq-list"
+                    class="lg:col-span-8 bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg divide-y divide-line dark:divide-white/10 overflow-hidden">
                     <div class="faq-item" data-open="false">
-                        <button type="button" class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
-                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Apakah aplikasi di Katalog Produk bisa disesuaikan?</span>
-                            <span class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
+                        <button type="button"
+                            class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
+                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Apakah aplikasi di
+                                Katalog Produk bisa disesuaikan?</span>
+                            <span
+                                class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
                         </button>
                         <div class="faq-body">
-                            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
-                                Bisa. Setiap produk siap pakai seperti RiskPOS, RiskAbsen, atau RiskStock dapat disesuaikan alur kerja, tampilan laporan, hingga hak akses penggunanya sesuai kebutuhan tim Anda.
+                            <div
+                                class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
+                                Bisa. Setiap produk siap pakai seperti RiskPOS, RiskAbsen, atau RiskStock dapat
+                                disesuaikan alur kerja, tampilan laporan, hingga hak akses penggunanya sesuai kebutuhan
+                                tim Anda.
                             </div>
                         </div>
                     </div>
 
                     <div class="faq-item" data-open="false">
-                        <button type="button" class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
-                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Apa bedanya Layanan Online Gratis dan Berlangganan?</span>
-                            <span class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
+                        <button type="button"
+                            class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
+                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Apa bedanya Layanan
+                                Online Gratis dan Berlangganan?</span>
+                            <span
+                                class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
                         </button>
                         <div class="faq-body">
-                            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
-                                Layanan gratis seperti RiskPDF dan RiskQR dapat langsung dipakai di browser tanpa biaya. Layanan berlangganan seperti RiskBK dan RiskSmart mencakup penyimpanan data terkelola, pembaruan rutin, dan dukungan teknis.
+                            <div
+                                class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
+                                Layanan gratis seperti RiskPDF dan RiskQR dapat langsung dipakai di browser tanpa biaya.
+                                Layanan berlangganan seperti RiskBK dan RiskSmart mencakup penyimpanan data terkelola,
+                                pembaruan rutin, dan dukungan teknis.
                             </div>
                         </div>
                     </div>
 
                     <div class="faq-item" data-open="false">
-                        <button type="button" class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
-                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Bagaimana alur pemesanan produk atau aplikasi kustom?</span>
-                            <span class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
+                        <button type="button"
+                            class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
+                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Bagaimana alur
+                                pemesanan produk atau aplikasi kustom?</span>
+                            <span
+                                class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
                         </button>
                         <div class="faq-body">
-                            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
-                                Anda dapat memasukkan produk ke keranjang lalu menekan pesan, atau mengisi formulir Pesan &amp; Konsultasi di atas. Tim kami akan mendiskusikan kebutuhan, estimasi waktu, dan penawaran harga melalui WhatsApp.
+                            <div
+                                class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
+                                Anda dapat memasukkan produk ke keranjang lalu menekan pesan, atau mengisi formulir
+                                Pesan &amp; Konsultasi di atas. Tim kami akan mendiskusikan kebutuhan, estimasi waktu,
+                                dan penawaran harga melalui WhatsApp.
                             </div>
                         </div>
                     </div>
 
                     <div class="faq-item" data-open="false">
-                        <button type="button" class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
-                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Apakah tersedia panduan dan bantuan setelah serah terima?</span>
-                            <span class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
+                        <button type="button"
+                            class="faq-trigger w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-soft/50 dark:hover:bg-white/5 transition">
+                            <span class="font-medium text-sm sm:text-base text-pine dark:text-white">Apakah tersedia
+                                panduan dan bantuan setelah serah terima?</span>
+                            <span
+                                class="faq-icon text-xl text-muted dark:text-white/60 leading-none transition-transform duration-200 shrink-0">+</span>
                         </button>
                         <div class="faq-body">
-                            <div class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
-                                Ya, setiap pemesanan dilengkapi panduan penggunaan dan dukungan konsultasi awal agar tim Anda dapat langsung mengoperasikan aplikasi dengan lancar.
+                            <div
+                                class="faq-inner px-5 sm:px-6 pb-5 text-sm text-muted dark:text-white/70 leading-relaxed">
+                                Ya, setiap pemesanan dilengkapi panduan penggunaan dan dukungan konsultasi awal agar tim
+                                Anda dapat langsung mengoperasikan aplikasi dengan lancar.
                             </div>
                         </div>
                     </div>
@@ -524,9 +694,11 @@
 
     <!-- Footer -->
     <footer class="border-t border-line dark:border-white/10 py-8 bg-white dark:bg-forest">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted dark:text-white/60">
+        <div
+            class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted dark:text-white/60">
             <div class="flex items-center gap-3">
-                <span class="font-serif text-lg text-pine dark:text-white">Projekrisk<span class="text-amberAccent">.</span></span>
+                <span class="font-serif text-lg text-pine dark:text-white">Projekrisk<span
+                        class="text-amberAccent">.</span></span>
                 <span>&copy; <span id="year"></span></span>
             </div>
             <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
@@ -541,8 +713,10 @@
     </footer>
 
     <!-- Modal Pencarian Mobile (Bottom Sheet) -->
-    <div id="mobile-search-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
-        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md p-6 shadow-2xl relative">
+    <div id="mobile-search-modal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
+        <div
+            class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md p-6 shadow-2xl relative">
             <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden"></div>
             <button type="button" id="close-mobile-search-btn" aria-label="Tutup pencarian"
                 class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
@@ -552,7 +726,8 @@
             <form id="mobile-search-form" class="flex gap-2">
                 <input type="search" id="mobile-search-input" placeholder="Ketik nama aplikasi..."
                     class="flex-1 h-11 px-4 rounded-lg bg-soft dark:bg-white/10 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
-                <button type="submit" class="px-5 h-11 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-sm font-semibold transition">
+                <button type="submit"
+                    class="px-5 h-11 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-sm font-semibold transition">
                     Cari
                 </button>
             </form>
@@ -560,8 +735,10 @@
     </div>
 
     <!-- Modal Keranjang (Bottom Sheet di layar kecil) -->
-    <div id="cart-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
-        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
+    <div id="cart-modal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
+        <div
+            class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
             <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>
             <button type="button" id="close-cart-btn" aria-label="Tutup keranjang"
                 class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
@@ -570,7 +747,8 @@
             <h3 class="font-serif text-2xl text-pine dark:text-white mb-1">Keranjang Belanja</h3>
             <p class="text-sm text-muted dark:text-white/70 mb-4">Daftar aplikasi yang ingin Anda pesan.</p>
 
-            <div id="cart-items" class="flex-1 overflow-y-auto divide-y divide-line dark:divide-white/10 border-y border-line dark:border-white/10 py-1 mb-4">
+            <div id="cart-items"
+                class="flex-1 overflow-y-auto divide-y divide-line dark:divide-white/10 border-y border-line dark:border-white/10 py-1 mb-4">
                 <!-- Dirender via JS -->
             </div>
 
@@ -582,8 +760,10 @@
     </div>
 
     <!-- Modal Wishlist (Bottom Sheet di layar kecil) -->
-    <div id="wishlist-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
-        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
+    <div id="wishlist-modal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
+        <div
+            class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
             <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>
             <button type="button" id="close-wishlist-btn" aria-label="Tutup wishlist"
                 class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
@@ -592,36 +772,43 @@
             <h3 class="font-serif text-2xl text-pine dark:text-white mb-1">Wishlist Produk</h3>
             <p class="text-sm text-muted dark:text-white/70 mb-4">Produk yang Anda tandai dengan ikon hati.</p>
 
-            <div id="wishlist-items" class="flex-1 overflow-y-auto divide-y divide-line dark:divide-white/10 border-y border-line dark:border-white/10 py-1">
+            <div id="wishlist-items"
+                class="flex-1 overflow-y-auto divide-y divide-line dark:divide-white/10 border-y border-line dark:border-white/10 py-1">
                 <!-- Dirender via JS -->
             </div>
         </div>
     </div>
 
     <!-- Modal Pesan Produk / Layanan (Bottom Sheet di layar kecil) -->
-    <div id="order-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
-        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[92vh] overflow-y-auto p-6 shadow-2xl relative">
+    <div id="order-modal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
+        <div
+            class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[92vh] overflow-y-auto p-6 shadow-2xl relative">
             <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden"></div>
             <button type="button" id="close-modal-btn" aria-label="Tutup"
                 class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
                 &times;
             </button>
             <h3 class="font-serif text-2xl text-pine dark:text-white mb-1">Pesan Produk</h3>
-            <p class="text-sm text-muted dark:text-white/70 mb-5">Lengkapi nama Anda untuk mengirim pesan ke WhatsApp.</p>
+            <p class="text-sm text-muted dark:text-white/70 mb-5">Lengkapi nama Anda untuk mengirim pesan ke WhatsApp.
+            </p>
 
             <form id="modal-order-form" class="space-y-4">
                 <div>
-                    <label for="modal-produk" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Produk Dipilih</label>
+                    <label for="modal-produk" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Produk
+                        Dipilih</label>
                     <input type="text" id="modal-produk" readonly
                         class="w-full px-3.5 py-2.5 rounded-lg bg-soft dark:bg-white/10 border border-line dark:border-white/15 text-sm font-medium text-pine dark:text-white focus:outline-none">
                 </div>
                 <div>
-                    <label for="modal-nama" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nama Anda *</label>
+                    <label for="modal-nama" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nama
+                        Anda *</label>
                     <input type="text" id="modal-nama" required placeholder="Masukkan nama lengkap Anda"
                         class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
                 </div>
                 <div>
-                    <label for="modal-template" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Pratinjau Pesan</label>
+                    <label for="modal-template"
+                        class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Pratinjau Pesan</label>
                     <textarea id="modal-template" rows="4" readonly
                         class="w-full px-3.5 py-2.5 rounded-lg bg-soft/70 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-muted dark:text-white/70 resize-none focus:outline-none"></textarea>
                 </div>
@@ -640,20 +827,26 @@
     </div>
 
     <!-- Modal Preview Slider Multi-Foto (Bottom Sheet di layar kecil) -->
-    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs">
-        <div class="relative w-full max-w-3xl max-h-[92vh] flex flex-col bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg overflow-hidden shadow-2xl">
+    <div id="preview-modal"
+        class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs">
+        <div
+            class="relative w-full max-w-3xl max-h-[92vh] flex flex-col bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg overflow-hidden shadow-2xl">
             <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mt-3 mb-1 sm:hidden shrink-0"></div>
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-line dark:border-white/10 bg-soft/70 dark:bg-white/5 shrink-0">
+            <div
+                class="flex items-center justify-between px-5 py-3.5 border-b border-line dark:border-white/10 bg-soft/70 dark:bg-white/5 shrink-0">
                 <div>
-                    <h3 id="preview-title" class="font-serif text-lg text-pine dark:text-white leading-tight">Preview Produk</h3>
-                    <p id="preview-subtitle" class="text-xs text-muted dark:text-white/70">Tampilan antarmuka aplikasi</p>
+                    <h3 id="preview-title" class="font-serif text-lg text-pine dark:text-white leading-tight">Preview
+                        Produk</h3>
+                    <p id="preview-subtitle" class="text-xs text-muted dark:text-white/70">Tampilan antarmuka aplikasi
+                    </p>
                 </div>
                 <button type="button" id="close-preview-btn" aria-label="Tutup Preview"
                     class="w-8 h-8 rounded-full border border-line dark:border-white/15 bg-white dark:bg-forest flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
                     &times;
                 </button>
             </div>
-            <div id="preview-stage" class="relative p-4 bg-soft/40 dark:bg-black/20 flex items-center justify-center overflow-hidden">
+            <div id="preview-stage"
+                class="relative p-4 bg-soft/40 dark:bg-black/20 flex items-center justify-center overflow-hidden">
                 <img id="preview-image" src="" alt="Preview Produk"
                     onerror="this.src='https://placehold.co/960x540/F5F5F4/111827?text=Preview+Produk'"
                     class="w-full h-auto max-h-[65vh] object-contain rounded-lg border border-line dark:border-white/10 bg-white select-none">
@@ -667,7 +860,8 @@
                     &rsaquo;
                 </button>
             </div>
-            <div class="flex items-center justify-between px-5 py-3 border-t border-line dark:border-white/10 bg-white dark:bg-forest shrink-0">
+            <div
+                class="flex items-center justify-between px-5 py-3 border-t border-line dark:border-white/10 bg-white dark:bg-forest shrink-0">
                 <span id="preview-counter" class="text-sm font-medium text-muted dark:text-white/70">1 / 1</span>
                 <div id="preview-dots" class="flex items-center gap-2"></div>
             </div>
@@ -675,7 +869,8 @@
     </div>
 
     <!-- Toast Notifikasi -->
-    <div id="toast" class="fixed bottom-20 md:bottom-6 right-5 z-50 hidden bg-pine dark:bg-amberAccent text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-lg">
+    <div id="toast"
+        class="fixed bottom-20 md:bottom-6 right-5 z-50 hidden bg-pine dark:bg-amberAccent text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-lg">
         <span id="toast-message"></span>
     </div>
 
@@ -818,9 +1013,9 @@
                     </div>
                     <div class="pt-3 border-t border-line dark:border-white/10">
                         ${isFree
-                            ? `<a href="${s.url}" class="block w-full text-center px-3 py-2 rounded-lg border border-pine dark:border-white/25 text-pine dark:text-white hover:bg-pine hover:text-white dark:hover:bg-white dark:hover:text-pine text-xs sm:text-sm font-medium transition">${s.actionLabel} &rarr;</a>`
-                            : `<button type="button" class="subscribe-btn block w-full text-center px-3 py-2 rounded-lg bg-pine dark:bg-amberAccent hover:bg-amberAccent dark:hover:bg-amber-600 text-white text-xs sm:text-sm font-medium transition">${s.actionLabel} &rarr;</button>`
-                        }
+                        ? `<a href="${s.url}" class="block w-full text-center px-3 py-2 rounded-lg border border-pine dark:border-white/25 text-pine dark:text-white hover:bg-pine hover:text-white dark:hover:bg-white dark:hover:text-pine text-xs sm:text-sm font-medium transition">${s.actionLabel} &rarr;</a>`
+                        : `<button type="button" class="subscribe-btn block w-full text-center px-3 py-2 rounded-lg bg-pine dark:bg-amberAccent hover:bg-amberAccent dark:hover:bg-amber-600 text-white text-xs sm:text-sm font-medium transition">${s.actionLabel} &rarr;</button>`
+                    }
                     </div>
                 `;
 
@@ -1223,4 +1418,5 @@
         renderProducts();
     </script>
 </body>
+
 </html>
