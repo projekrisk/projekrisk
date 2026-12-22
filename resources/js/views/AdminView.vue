@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import AdminPagination from '../components/AdminPagination.vue';
@@ -2114,7 +2114,6 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 2B. HALAMAN MEMBER -->
                 <section v-if="activePage === 'member'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2260,10 +2259,8 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 2C. HALAMAN TRANSAKSI & PEMBAYARAN -->
                 <section v-if="activePage === 'transaksi'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
-                        <!-- Tab Switcher: Transaksi | Pembayaran -->
                         <div class="px-4 sm:px-6 border-b border-line dark:border-white/10 bg-soft/40 dark:bg-white/5 flex items-center gap-6">
                             <button
                                 type="button"
@@ -2291,7 +2288,6 @@ onUnmounted(() => {
                             </button>
                         </div>
 
-                        <!-- TAB 1: DAFTAR TRANSAKSI -->
                         <template v-if="transaksiTab === 'transaksi'">
                             <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
@@ -2458,7 +2454,6 @@ onUnmounted(() => {
                             />
                         </template>
 
-                        <!-- TAB 2: DAFTAR NOMOR REKENING PEMBAYARAN -->
                         <template v-else>
                             <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
@@ -2570,9 +2565,7 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 3. HALAMAN KATALOG PRODUK -->
                 <section v-if="activePage === 'produk'" class="space-y-5">
-                    <!-- Sub-halaman Form Tambah / Edit Produk (Dalam Halaman, Bukan Modal) -->
                     <div v-if="productFormOpen" class="space-y-5">
                         <div class="flex flex-col items-start gap-3">
                             <button
@@ -2593,7 +2586,6 @@ onUnmounted(() => {
                         </div>
 
                         <form @submit.prevent="submitProductForm" class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
-                            <!-- Tab Menu: Info Produk | Gambar | File -->
                             <div class="px-4 sm:px-6 border-b border-line dark:border-white/10 bg-soft/40 dark:bg-white/5 flex items-center gap-6 overflow-x-auto">
                                 <button
                                     type="button"
@@ -2633,7 +2625,6 @@ onUnmounted(() => {
                                 </button>
                             </div>
 
-                            <!-- TAB 1: INFO PRODUK -->
                             <div v-show="productFormTab === 'info'" class="p-5 sm:p-6 space-y-5">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
@@ -2789,7 +2780,6 @@ onUnmounted(() => {
                                 <div>
                                     <label class="block text-sm font-medium text-pine dark:text-white/90 mb-1.5">Deskripsi Lengkap (Halaman Detail)</label>
                                     <div class="rounded-lg border border-line dark:border-white/15 bg-soft/40 dark:bg-white/5 overflow-hidden">
-                                        <!-- Toolbar Format Teks -->
                                         <div class="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-line dark:border-white/10 bg-soft/70 dark:bg-white/5">
                                             <button
                                                 type="button"
@@ -2834,7 +2824,6 @@ onUnmounted(() => {
                                             </button>
                                         </div>
 
-                                        <!-- Area Editor -->
                                         <div
                                             ref="productEditorRef"
                                             contenteditable="true"
@@ -2879,7 +2868,6 @@ onUnmounted(() => {
                                 </div>
                             </div>
 
-                            <!-- TAB 2: GAMBAR & GALERI -->
                             <div v-show="productFormTab === 'gambar'" class="p-5 sm:p-6 space-y-5">
                                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                                     <div class="md:col-span-4">
@@ -2949,7 +2937,6 @@ onUnmounted(() => {
                                 </div>
                             </div>
 
-                            <!-- TAB 3: FILE APLIKASI -->
                             <div v-show="productFormTab === 'file'" class="p-5 sm:p-6 space-y-4">
                                 <div>
                                     <h3 class="font-serif text-lg text-pine dark:text-white">File Aplikasi</h3>
@@ -2989,7 +2976,6 @@ onUnmounted(() => {
                                 </label>
                             </div>
 
-                            <!-- Footer Tombol Simpan -->
                             <div class="px-5 sm:px-6 py-4 bg-soft/40 dark:bg-white/5 border-t border-line dark:border-white/10 flex items-center justify-end gap-2.5">
                                 <button
                                     type="button"
@@ -3008,7 +2994,6 @@ onUnmounted(() => {
                         </form>
                     </div>
 
-                    <!-- Daftar Katalog Produk -->
                     <div v-else class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
@@ -3176,7 +3161,6 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 4. HALAMAN LAYANAN ONLINE -->
                 <section v-if="activePage === 'layanan'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3343,7 +3327,6 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 5. HALAMAN ULASAN PELANGGAN -->
                 <section v-if="activePage === 'ulasan'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3469,7 +3452,6 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 6. HALAMAN FAQ -->
                 <section v-if="activePage === 'faq'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3574,9 +3556,7 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 7. HALAMAN PANDUAN PRODUK -->
                 <section v-if="activePage === 'panduan'" class="space-y-5">
-                    <!-- Sub-halaman Form Tambah / Edit Panduan (Dalam Halaman, Bukan Modal) -->
                     <div v-if="guideFormOpen" class="space-y-5">
                         <div class="flex flex-col items-start gap-3">
                             <button
@@ -3647,7 +3627,6 @@ onUnmounted(() => {
                             <div>
                                 <label class="block text-sm font-medium text-pine dark:text-white/90 mb-1.5">Isi Panduan Penggunaan *</label>
                                 <div class="border border-line dark:border-white/15 rounded-lg overflow-hidden bg-soft/30 dark:bg-white/5">
-                                    <!-- Toolbar Rich Text Editor -->
                                     <div class="flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-line dark:border-white/15 bg-soft/80 dark:bg-white/5">
                                         <button
                                             type="button"
@@ -3692,7 +3671,6 @@ onUnmounted(() => {
                                         </button>
                                     </div>
 
-                                    <!-- Area Editor -->
                                     <div
                                         ref="guideEditorRef"
                                         contenteditable="true"
@@ -3721,7 +3699,6 @@ onUnmounted(() => {
                         </form>
                     </div>
 
-                    <!-- Daftar Tabel Panduan -->
                     <div v-else class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
@@ -3841,7 +3818,6 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 6. HALAMAN PENGATURAN -->
                 <section v-if="activePage === 'pengaturan'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10">
@@ -3914,7 +3890,6 @@ onUnmounted(() => {
                     </div>
                 </section>
 
-                <!-- 7. HALAMAN GANTI PASSWORD -->
                 <section v-if="activePage === 'password'" class="space-y-5">
                     <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
                         <div class="p-5 sm:px-6 border-b border-line dark:border-white/10">
@@ -4031,7 +4006,6 @@ onUnmounted(() => {
             </main>
         </div>
 
-        <!-- Modal Tambah / Edit Pesanan -->
         <div
             v-if="showOrderModal"
             @click.self="showOrderModal = false"
@@ -4070,7 +4044,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Tambah / Edit Layanan -->
         <div
             v-if="showServiceModal"
             @click.self="showServiceModal = false"
@@ -4109,7 +4082,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Tambah / Edit Ulasan -->
         <div
             v-if="showReviewModal"
             @click.self="showReviewModal = false"
@@ -4158,7 +4130,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Tambah / Edit FAQ -->
         <div
             v-if="showFaqModal"
             @click.self="showFaqModal = false"
@@ -4187,7 +4158,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Tambah / Edit Rekening Pembayaran -->
         <div
             v-if="showAccountModal"
             @click.self="showAccountModal = false"
@@ -4220,7 +4190,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Bukti Pembayaran -->
         <div
             v-if="showProofModal && activeProofOrder"
             @click.self="showProofModal = false"
@@ -4289,7 +4258,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Lightbox Ukuran Penuh Bukti Pembayaran -->
         <div
             v-if="showProofModal && proofFullscreen && activeProofOrder"
             @click.self="proofFullscreen = false"
@@ -4310,7 +4278,6 @@ onUnmounted(() => {
             />
         </div>
 
-        <!-- Modal Konfirmasi Hapus -->
         <div
             v-if="confirmDeleteModal.open"
             @click.self="closeDeleteConfirm"
@@ -4350,7 +4317,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Peringatan Sesi Idle -->
         <div
             v-if="idleWarningVisible"
             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
@@ -4380,7 +4346,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Toast Notifikasi -->
         <div
             id="toast"
             :class="[

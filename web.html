@@ -1,13 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projekrisk — Sistem & Aplikasi</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: DM Serif Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -148,18 +146,12 @@
 </head>
 
 <body class="font-sans selection:bg-amberAccent selection:text-white pb-20 md:pb-0 transition-colors duration-200">
-
-    <!-- Header Full-Width (Background Forest Hijau Gelap Solid, sama dengan Hero) -->
     <header id="main-header"
         class="sticky top-0 z-40 w-full bg-forest border-b border-white/10 transition-transform duration-300 ease-in-out">
-        <!-- Baris Utama Header -->
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Brand -->
             <a href="#" class="font-serif text-2xl tracking-tight text-white shrink-0">
                 Projekrisk<span class="text-amberAccent">.</span>
             </a>
-
-            <!-- Form Cari Produk di Tengah (Desktop & Tablet) -->
             <form id="header-search-form" class="hidden md:flex flex-1 max-w-md mx-4 relative">
                 <input type="search" id="header-search-input" placeholder="Cari produk aplikasi..."
                     class="w-full h-10 pl-4 pr-10 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-amberAccent transition">
@@ -171,19 +163,14 @@
                     </svg>
                 </button>
             </form>
-
-            <!-- Aksi Kanan -->
             <div class="flex items-center gap-2.5 shrink-0">
-                <!-- Toggle Mode Gelap / Terang (Tampil di Desktop & Mobile) -->
                 <button type="button" id="theme-toggle-btn" aria-label="Ubah tema gelap/terang"
                     class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
-                    <!-- Ikon Bulan (Light Mode) -->
                     <svg id="theme-icon-dark" class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor"
                         stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
                     </svg>
-                    <!-- Ikon Matahari (Dark Mode) -->
                     <svg id="theme-icon-light" class="w-[18px] h-[18px] shrink-0 hidden" fill="none"
                         stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="4" />
@@ -191,8 +178,6 @@
                             d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
                     </svg>
                 </button>
-
-                <!-- Ikon Wishlist (Desktop) -->
                 <button type="button" id="wishlist-header-btn" aria-label="Lihat wishlist"
                     class="hidden md:flex relative w-10 h-10 rounded-full border border-white/15 items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -203,8 +188,6 @@
                     <span id="wishlist-badge"
                         class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
                 </button>
-
-                <!-- Ikon Keranjang (Desktop) -->
                 <button type="button" id="cart-header-btn" aria-label="Lihat keranjang"
                     class="hidden md:flex relative w-10 h-10 rounded-full border border-white/15 items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -215,8 +198,6 @@
                     <span id="cart-badge"
                         class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amberAccent text-white text-[10px] font-bold flex items-center justify-center leading-none">0</span>
                 </button>
-
-                <!-- Tombol Burger Sidebar (Mobile di sebelah kanan) -->
                 <button type="button" id="open-sidebar-btn" aria-label="Buka menu"
                     class="md:hidden w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white hover:border-amberAccent hover:text-amberAccent transition">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -226,8 +207,6 @@
                 </button>
             </div>
         </div>
-
-        <!-- Baris Menu Navigasi di Bawah Judul (Desktop, Full-Width Border) -->
         <div id="header-nav-bar" class="hidden md:block w-full border-t border-white/10 transition-all duration-200">
             <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-11 flex items-center gap-7 text-sm font-medium text-white/75">
                 <a href="#produk" class="hover:text-amberAccent transition">Katalog Produk</a>
@@ -238,8 +217,6 @@
             </nav>
         </div>
     </header>
-
-    <!-- Overlay & Sidebar Navigasi Mobile (Dari Kiri) -->
     <div id="sidebar-overlay"
         class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs md:hidden transition-opacity duration-300"></div>
     <aside id="mobile-sidebar"
@@ -302,8 +279,6 @@
             </a>
         </nav>
     </aside>
-
-    <!-- Bottom Navbar (Mobile: Cari, Wishlist, Keranjang) -->
     <nav
         class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-white/95 dark:bg-forest/95 backdrop-blur-md border-t border-line dark:border-white/10 grid grid-cols-3">
         <button type="button" id="mobile-search-btn"
@@ -341,8 +316,6 @@
             <span class="text-[11px] font-medium">Keranjang</span>
         </button>
     </nav>
-
-    <!-- Hero (Background Forest Hijau Gelap) -->
     <section class="w-full bg-forest text-white border-b border-white/10">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16">
             <div class="max-w-3xl">
@@ -366,8 +339,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Katalog Produk (Paling Atas) -->
     <section id="produk"
         class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12 border-t border-line dark:border-white/10">
         <div class="flex items-start justify-between gap-4 mb-7">
@@ -384,11 +355,8 @@
         </div>
 
         <div id="product-list" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <!-- Dirender via JS -->
         </div>
     </section>
-
-    <!-- Layanan Online (Di Bawah Katalog Produk) -->
     <section id="layanan"
         class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 border-t border-line dark:border-white/10">
         <div class="flex items-start justify-between gap-4 mb-7">
@@ -406,11 +374,8 @@
         </div>
 
         <div id="online-services" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <!-- Dirender via JS -->
         </div>
     </section>
-
-    <!-- Formulir Pesan & Konsultasi -->
     <section id="pesan" class="bg-soft dark:bg-forest/50 border-t border-line dark:border-white/10 py-14 sm:py-20">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div class="lg:col-span-4">
@@ -480,8 +445,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Ulasan Pelanggan -->
     <section id="ulasan"
         class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18 border-t border-line dark:border-white/10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
@@ -603,8 +566,6 @@
             </article>
         </div>
     </section>
-
-    <!-- Pertanyaan Umum (FAQ) -->
     <section id="faq" class="bg-soft/60 dark:bg-forest/35 border-t border-line dark:border-white/10 py-14 sm:py-18">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -691,8 +652,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Footer -->
     <footer class="border-t border-line dark:border-white/10 py-8 bg-white dark:bg-forest">
         <div
             class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted dark:text-white/60">
@@ -711,8 +670,6 @@
             </nav>
         </div>
     </footer>
-
-    <!-- Modal Pencarian Mobile (Bottom Sheet) -->
     <div id="mobile-search-modal"
         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
         <div
@@ -733,8 +690,6 @@
             </form>
         </div>
     </div>
-
-    <!-- Modal Keranjang (Bottom Sheet di layar kecil) -->
     <div id="cart-modal"
         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
         <div
@@ -749,7 +704,6 @@
 
             <div id="cart-items"
                 class="flex-1 overflow-y-auto divide-y divide-line dark:divide-white/10 border-y border-line dark:border-white/10 py-1 mb-4">
-                <!-- Dirender via JS -->
             </div>
 
             <button type="button" id="checkout-cart-btn"
@@ -758,8 +712,6 @@
             </button>
         </div>
     </div>
-
-    <!-- Modal Wishlist (Bottom Sheet di layar kecil) -->
     <div id="wishlist-modal"
         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
         <div
@@ -774,12 +726,9 @@
 
             <div id="wishlist-items"
                 class="flex-1 overflow-y-auto divide-y divide-line dark:divide-white/10 border-y border-line dark:border-white/10 py-1">
-                <!-- Dirender via JS -->
             </div>
         </div>
     </div>
-
-    <!-- Modal Pesan Produk / Layanan (Bottom Sheet di layar kecil) -->
     <div id="order-modal"
         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
         <div
@@ -825,8 +774,6 @@
             </form>
         </div>
     </div>
-
-    <!-- Modal Preview Slider Multi-Foto (Bottom Sheet di layar kecil) -->
     <div id="preview-modal"
         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs">
         <div
@@ -867,8 +814,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Toast Notifikasi -->
     <div id="toast"
         class="fixed bottom-20 md:bottom-6 right-5 z-50 hidden bg-pine dark:bg-amberAccent text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-lg">
         <span id="toast-message"></span>
@@ -1123,7 +1068,6 @@
             });
         }
 
-        // Badge Sinkron Desktop & Mobile
         function updateBadges() {
             const totalCart = cart.reduce((sum, item) => sum + item.qty, 0);
             const totalWish = wishlist.size;
@@ -1151,7 +1095,6 @@
             });
         }
 
-        // Keranjang
         function addToCart(product) {
             const existing = cart.find(item => item.code === product.code);
             if (existing) existing.qty += 1;
@@ -1205,7 +1148,6 @@
             }, 250);
         });
 
-        // Wishlist
         function renderWishlistItems() {
             const el = document.getElementById("wishlist-items");
             const items = products.filter(p => wishlist.has(p.code));
@@ -1250,7 +1192,6 @@
         document.getElementById("close-wishlist-btn").addEventListener("click", closeWishlistModal);
         wishlistModal.addEventListener("click", (e) => { if (e.target === wishlistModal) closeWishlistModal(); });
 
-        // Sidebar Mobile (Dari Kiri)
         const mobileSidebar = document.getElementById("mobile-sidebar");
         const sidebarOverlay = document.getElementById("sidebar-overlay");
         function openSidebar() { sidebarOverlay.classList.remove("hidden"); mobileSidebar.classList.remove("-translate-x-full"); }
@@ -1260,7 +1201,6 @@
         sidebarOverlay.addEventListener("click", closeSidebar);
         document.querySelectorAll(".sidebar-link").forEach(link => link.addEventListener("click", closeSidebar));
 
-        // Pencarian Desktop & Mobile
         const headerSearchInput = document.getElementById("header-search-input");
         headerSearchInput.addEventListener("input", (e) => renderProducts(e.target.value));
         document.getElementById("header-search-form").addEventListener("submit", (e) => {
@@ -1291,7 +1231,6 @@
             document.getElementById("produk").scrollIntoView({ behavior: "smooth" });
         });
 
-        // Mode Gelap / Terang
         const htmlEl = document.documentElement;
         const themeIconDark = document.getElementById("theme-icon-dark");
         const themeIconLight = document.getElementById("theme-icon-light");
@@ -1306,7 +1245,6 @@
         });
         syncThemeIcons();
 
-        // Modal Preview Slider
         const previewModal = document.getElementById("preview-modal");
         const previewImage = document.getElementById("preview-image");
         const previewCounter = document.getElementById("preview-counter");
@@ -1339,7 +1277,6 @@
         document.getElementById("close-preview-btn").addEventListener("click", closePreviewModal);
         previewModal.addEventListener("click", (e) => { if (e.target === previewModal) closePreviewModal(); });
 
-        // Modal Pesan Langsung
         const orderModal = document.getElementById("order-modal");
         const modalProduk = document.getElementById("modal-produk");
         const modalNama = document.getElementById("modal-nama");
@@ -1368,7 +1305,6 @@
             setTimeout(() => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank"), 250);
         });
 
-        // Form Pesan & Konsultasi
         document.getElementById("order-form").addEventListener("submit", (e) => {
             e.preventDefault();
             const msg = `Halo tim Projekrisk:\nNama: ${document.getElementById("nama").value}\nInstansi: ${document.getElementById("instansi").value || "-"}\nWA: ${document.getElementById("wa").value}\nProduk: ${document.getElementById("produk-pilihan").value || "Kustom"}\nDetail: ${document.getElementById("detail").value}`;
@@ -1383,7 +1319,6 @@
             setTimeout(() => toast.classList.add("hidden"), 2500);
         }
 
-        // Perilaku Header Saat Scroll
         const mainHeader = document.getElementById("main-header");
         const headerNavBar = document.getElementById("header-nav-bar");
         let lastScrollY = window.scrollY;
@@ -1401,7 +1336,6 @@
             lastScrollY = currentScrollY;
         }, { passive: true });
 
-        // Interaksi Akordeon FAQ (dengan transisi halus)
         document.querySelectorAll(".faq-trigger").forEach(btn => {
             btn.addEventListener("click", () => {
                 const item = btn.closest(".faq-item");

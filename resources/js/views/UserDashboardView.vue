@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import AdminPagination from '../components/AdminPagination.vue';
@@ -508,7 +508,6 @@ onMounted(async () => {
                     <AdminPagination v-model:page="ordersPage" :total="orders.length" :per-page="PAGE_SIZE" />
                 </template>
 
-                <!-- Tab 2: Riwayat Pembayaran -->
                 <template v-else>
                     <div>
                         <table class="w-full text-sm text-left">
@@ -587,7 +586,6 @@ onMounted(async () => {
             </div>
         </main>
 
-        <!-- Modal Ulasan Produk -->
         <div
             v-if="reviewModal.open"
             @click.self="reviewModal.open = false"
@@ -670,7 +668,6 @@ onMounted(async () => {
             </div>
         </div>
 
-        <!-- Modal Pembayaran Pesanan -->
         <div
             v-if="showPayModal && selectedOrder"
             @click.self="showPayModal = false"
@@ -740,7 +737,6 @@ onMounted(async () => {
             </div>
         </div>
 
-        <!-- Modal Peringatan Sesi Idle -->
         <div
             v-if="idleWarningVisible"
             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
@@ -762,7 +758,6 @@ onMounted(async () => {
             </div>
         </div>
 
-        <!-- Toast Notifikasi -->
         <div
             v-if="toastVisible"
             class="fixed bottom-20 md:bottom-6 right-5 z-50 px-4 py-3 rounded-lg bg-forest dark:bg-amberAccent text-white text-sm font-medium shadow-xl border border-white/10"

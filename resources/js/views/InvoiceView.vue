@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import SiteHeader from '../components/SiteHeader.vue';
@@ -402,7 +402,6 @@ onUnmounted(() => {
             </div>
         </main>
 
-        <!-- Modal Peringatan Sesi Idle -->
         <div
             v-if="idleWarningVisible"
             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
@@ -424,7 +423,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Toast Notifikasi -->
         <div
             v-if="toastVisible"
             class="fixed bottom-20 md:bottom-6 right-5 z-50 px-4 py-3 rounded-lg bg-forest dark:bg-amberAccent text-white text-sm font-medium shadow-xl border border-white/10"

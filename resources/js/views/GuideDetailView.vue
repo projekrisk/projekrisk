@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import SiteHeader from '../components/SiteHeader.vue';
@@ -164,7 +164,6 @@ onMounted(() => {
                 </nav>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Isi Panduan -->
                     <article class="lg:col-span-8 space-y-5">
                         <div class="space-y-2.5">
                             <h1 class="font-serif text-3xl sm:text-4xl text-pine dark:text-white leading-tight">
@@ -187,7 +186,6 @@ onMounted(() => {
                         </div>
                     </article>
 
-                    <!-- Sidebar Produk Terkait -->
                     <aside class="lg:col-span-4 space-y-5">
                         <div v-if="guide.product" class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-xl p-5 space-y-4">
                             <p class="text-xs font-semibold uppercase tracking-wider text-muted dark:text-white/55">Produk Terkait</p>
@@ -211,7 +209,6 @@ onMounted(() => {
             </template>
         </main>
 
-        <!-- Footer -->
         <footer class="border-t border-line dark:border-white/10 py-8 bg-white dark:bg-forest">
             <div class="max-w-[1000px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted dark:text-white/60">
                 <div class="flex items-center gap-3">
@@ -227,7 +224,6 @@ onMounted(() => {
             </div>
         </footer>
 
-        <!-- Modal Keranjang & Wishlist -->
         <div v-if="showCartModal" @click.self="showCartModal = false" class="modal-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
             <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full sm:max-w-md max-h-[90vh] flex flex-col p-6 shadow-2xl relative">
                 <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden shrink-0"></div>

@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import SiteHeader from '../components/SiteHeader.vue';
@@ -721,7 +721,6 @@ onUnmounted(() => {
             </template>
         </main>
 
-        <!-- Footer -->
         <footer class="border-t border-line dark:border-white/10 py-8 bg-white dark:bg-forest">
             <div class="max-w-[1000px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted dark:text-white/60">
                 <div class="flex items-center gap-3">
@@ -739,7 +738,6 @@ onUnmounted(() => {
             </div>
         </footer>
 
-        <!-- Modal Keranjang -->
         <div
             v-if="showCartModal"
             @click.self="showCartModal = false"
@@ -786,7 +784,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Wishlist -->
         <div
             v-if="showWishlistModal"
             @click.self="showWishlistModal = false"
@@ -907,7 +904,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Modal Bagikan ke Media Sosial -->
         <div
             v-if="showShareModal && product"
             @click.self="showShareModal = false"
@@ -961,7 +957,6 @@ onUnmounted(() => {
             </div>
         </div>
 
-        <!-- Toast Notifikasi -->
         <div
             id="toast"
             :class="[
