@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin — Projekrisk</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: DM Serif Display + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#FFFFFF',
+                        soft: '#F5F5F4',
+                        line: '#E5E7EB',
+                        pine: '#111827',
+                        forest: '#11211B',
+                        forestDeep: '#0B1410',
+                        muted: '#525866',
+                        amberAccent: '#D97706',
+                        preorderGreen: '#7FA37A',
+                        latestBrown: '#5C4B43',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F5F4;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+        }
+        html.dark body {
+            background-color: #0B1410;
+            color: #F3F4F6;
+        }
+        /* Status aktif navigasi sidebar */
+        .nav-item.active {
+            background-color: rgba(217, 119, 6, 0.16);
+            color: #FFFFFF;
+            border-color: rgba(217, 119, 6, 0.4);
+        }
+        .nav-item.active svg {
+            color: #D97706;
+        }
+        /* Transisi Halus Modal & Bottom Sheet */
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modalPanelUp {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-backdrop.flex {
+            animation: modalFadeIn 0.2s ease-out forwards;
+        }
+        .modal-backdrop.flex > div {
+            animation: modalPanelUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Transisi Toast */
+        @keyframes toastSlideUp {
+            from { opacity: 0; transform: translateY(10px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        #toast:not(.hidden) {
+            animation: toastSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-amberAccent selection:text-white transition-colors duration-200">
+
+    <div class="min-h-screen flex">
+        <!-- Overlay Sidebar Mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-black/55 backdrop-blur-xs lg:hidden transition-opacity"></div>
+
+        <!-- Sidebar Navigasi (Forest Hijau Gelap Solid — senada dengan Header & Hero) -->
+        <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-forest text-white border-r border-white/10 flex flex-col justify-between transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 shrink-0">
+            <div class="flex flex-col h-full overflow-y-auto">
+                <!-- Brand -->
+                <div class="h-16 px-5 border-b border-white/10 flex items-center justify-between shrink-0">
+                    <a href="#ringkasan" class="font-serif text-2xl tracking-tight text-white">
+                        Projekrisk<span class="text-amberAccent">.</span>
+                        <span class="ml-1.5 px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-sans font-semibold uppercase tracking-wider text-white/80 align-middle">Admin</span>
+                    </a>
+                    <button type="button" id="close-sidebar-btn" aria-label="Tutup menu"
+                        class="lg:hidden w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:text-white transition">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- Daftar Menu -->
+                <nav class="p-3.5 space-y-1 text-sm font-medium flex-1">
+                    <p class="px-3 pt-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/40">Utama</p>
+
+                    <button type="button" data-page="ringkasan" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-transparent text-white/75 hover:bg-white/5 hover:text-white transition">
+                        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+                        </svg>
+                        <span>Ringkasan</span>
+                    </button>
+
+                    <button type="button" data-page="pesanan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-transparent text-white/75 hover:bg-white/5 hover:text-white transition">
+                        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 11H5L6 8z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 8a3 3 0 016 0"/>
+                        </svg>
+                        <span>Pesanan</span>
+                        <span id="sidebar-new-orders" class="ml-auto px-2 py-0.5 rounded-full bg-amberAccent text-white text-[11px] font-bold">2</span>
+                    </button>
+
+                    <p class="px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/40">Konten Website</p>
+
+                    <button type="button" data-page="produk" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-transparent text-white/75 hover:bg-white/5 hover:text-white transition">
+                        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                        <span>Katalog Produk</span>
+                    </button>
+
+                    <button type="button" data-page="layanan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-transparent text-white/75 hover:bg-white/5 hover:text-white transition">
+                        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        </svg>
+                        <span>Layanan Online</span>
+                    </button>
+
+                    <button type="button" data-page="ulasan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-transparent text-white/75 hover:bg-white/5 hover:text-white transition">
+                        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.287 3.96c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 00-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.96a1 1 0 00-.364-1.118L2.98 9.387c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.96z"/>
+                        </svg>
+                        <span>Ulasan &amp; FAQ</span>
+                    </button>
+
+                    <p class="px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/40">Sistem</p>
+
+                    <button type="button" data-page="pengaturan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-transparent text-white/75 hover:bg-white/5 hover:text-white transition">
+                        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Pengaturan</span>
+                    </button>
+                </nav>
+
+                <!-- Profil Admin di Bawah Sidebar -->
+                <div class="p-4 border-t border-white/10 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-amberAccent text-white font-serif flex items-center justify-center text-sm shrink-0">
+                            PR
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-medium text-white truncate">Admin Projekrisk</p>
+                            <p class="text-xs text-white/55 truncate">admin@projekrisk.id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Konten Utama -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <!-- Header Topbar -->
+            <header class="sticky top-0 z-30 h-16 bg-white dark:bg-forest border-b border-line dark:border-white/10 px-4 sm:px-8 flex items-center justify-between gap-4 transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" id="open-sidebar-btn" aria-label="Buka menu"
+                        class="lg:hidden w-10 h-10 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-pine dark:text-white hover:border-amberAccent hover:text-amberAccent transition shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <h1 id="topbar-title" class="font-serif text-xl sm:text-2xl text-pine dark:text-white truncate">Ringkasan</h1>
+                </div>
+
+                <!-- Pencarian Cepat (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-sm mx-4 relative">
+                    <input type="search" id="global-search" placeholder="Cari pesanan atau produk..."
+                        class="w-full h-10 pl-4 pr-10 rounded-full bg-soft dark:bg-white/10 border border-line dark:border-white/15 text-sm text-pine dark:text-white placeholder:text-muted dark:placeholder:text-white/50 focus:outline-none focus:border-amberAccent transition">
+                    <svg class="w-4 h-4 text-muted dark:text-white/50 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>
+                    </svg>
+                </div>
+
+                <!-- Aksi Kanan -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- Toggle Mode Gelap / Terang -->
+                    <button type="button" id="theme-toggle-btn" aria-label="Ubah tema"
+                        class="w-10 h-10 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-pine dark:text-white hover:border-amberAccent hover:text-amberAccent transition">
+                        <svg id="theme-icon-dark" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+                        </svg>
+                        <svg id="theme-icon-light" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                        </svg>
+                    </button>
+
+                    <!-- Tombol Tambah Pesanan Cepat -->
+                    <button type="button" id="open-order-modal-btn"
+                        class="px-4 py-2.5 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                        <span>+ Pesanan</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Area Konten Dinamis -->
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+
+                <!-- 1. HALAMAN RINGKASAN -->
+                <section id="page-ringkasan" class="space-y-6">
+                    <!-- KPI Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs sm:text-sm text-muted dark:text-white/65 font-medium">Total Pesanan</span>
+                                <span class="px-2 py-0.5 rounded-full bg-preorderGreen/15 text-preorderGreen text-[11px] font-semibold">+14%</span>
+                            </div>
+                            <p id="kpi-total-orders" class="font-serif text-3xl sm:text-4xl text-pine dark:text-white leading-none">6</p>
+                            <p class="text-xs text-muted dark:text-white/55 mt-2">Bulan Desember 2026</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs sm:text-sm text-muted dark:text-white/65 font-medium">Estimasi Omzet</span>
+                                <span class="px-2 py-0.5 rounded-full bg-amberAccent/15 text-amberAccent text-[11px] font-semibold">Aktif</span>
+                            </div>
+                            <p class="font-serif text-3xl sm:text-4xl text-pine dark:text-white leading-none">Rp 15,8 jt</p>
+                            <p class="text-xs text-muted dark:text-white/55 mt-2">Dari pesanan tercatat</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs sm:text-sm text-muted dark:text-white/65 font-medium">Katalog Produk</span>
+                                <span class="px-2 py-0.5 rounded-full bg-soft dark:bg-white/10 text-pine dark:text-white/80 text-[11px] font-semibold">Publik</span>
+                            </div>
+                            <p id="kpi-total-products" class="font-serif text-3xl sm:text-4xl text-pine dark:text-white leading-none">6</p>
+                            <p class="text-xs text-muted dark:text-white/55 mt-2">Tampil di halaman utama</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs sm:text-sm text-muted dark:text-white/65 font-medium">Layanan Online</span>
+                                <span class="px-2 py-0.5 rounded-full bg-preorderGreen/15 text-preorderGreen text-[11px] font-semibold">Online</span>
+                            </div>
+                            <p id="kpi-total-services" class="font-serif text-3xl sm:text-4xl text-pine dark:text-white leading-none">4</p>
+                            <p class="text-xs text-muted dark:text-white/55 mt-2">2 gratis &middot; 2 berlangganan</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik & Aktivitas Ringkas -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Grafik Tren Pesanan -->
+                        <div class="lg:col-span-7 bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2 mb-6">
+                                <div>
+                                    <h2 class="font-serif text-xl text-pine dark:text-white">Tren Pesanan 6 Bulan</h2>
+                                    <p class="text-xs text-muted dark:text-white/60 mt-0.5">Jumlah permintaan aplikasi siap pakai &amp; kustom</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-soft dark:bg-white/10 text-xs font-medium text-muted dark:text-white/75">Jul – Des</span>
+                            </div>
+
+                            <!-- Bar Chart Ringan & Responsif -->
+                            <div class="grid grid-cols-6 gap-2.5 sm:gap-4 items-end h-44 pt-4 border-b border-line dark:border-white/10 pb-3">
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-[11px] font-semibold text-muted dark:text-white/60">8</span>
+                                    <div class="w-full max-w-[38px] bg-soft dark:bg-white/10 hover:bg-amberAccent/80 rounded-t-md transition-all" style="height: 45%"></div>
+                                    <span class="text-xs text-muted dark:text-white/60">Jul</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-[11px] font-semibold text-muted dark:text-white/60">11</span>
+                                    <div class="w-full max-w-[38px] bg-soft dark:bg-white/10 hover:bg-amberAccent/80 rounded-t-md transition-all" style="height: 60%"></div>
+                                    <span class="text-xs text-muted dark:text-white/60">Agu</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-[11px] font-semibold text-muted dark:text-white/60">9</span>
+                                    <div class="w-full max-w-[38px] bg-soft dark:bg-white/10 hover:bg-amberAccent/80 rounded-t-md transition-all" style="height: 50%"></div>
+                                    <span class="text-xs text-muted dark:text-white/60">Sep</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-[11px] font-semibold text-muted dark:text-white/60">14</span>
+                                    <div class="w-full max-w-[38px] bg-soft dark:bg-white/10 hover:bg-amberAccent/80 rounded-t-md transition-all" style="height: 75%"></div>
+                                    <span class="text-xs text-muted dark:text-white/60">Okt</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-[11px] font-semibold text-muted dark:text-white/60">16</span>
+                                    <div class="w-full max-w-[38px] bg-soft dark:bg-white/10 hover:bg-amberAccent/80 rounded-t-md transition-all" style="height: 85%"></div>
+                                    <span class="text-xs text-muted dark:text-white/60">Nov</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                                    <span class="text-[11px] font-bold text-amberAccent">19</span>
+                                    <div class="w-full max-w-[38px] bg-amberAccent rounded-t-md transition-all" style="height: 100%"></div>
+                                    <span class="text-xs font-semibold text-pine dark:text-white">Des</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Layanan Online -->
+                        <div class="lg:col-span-5 bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h2 class="font-serif text-xl text-pine dark:text-white">Status Layanan</h2>
+                                    <button type="button" data-goto="layanan" class="text-xs font-semibold text-amberAccent hover:underline">Kelola &rarr;</button>
+                                </div>
+                                <div id="overview-services-list" class="divide-y divide-line dark:divide-white/10">
+                                    <!-- Dirender via JS -->
+                                </div>
+                            </div>
+                            <button type="button" data-goto="produk"
+                                class="w-full py-2.5 rounded-lg border border-line dark:border-white/15 text-sm font-medium text-pine dark:text-white hover:border-amberAccent hover:text-amberAccent transition">
+                                Lihat Semua Katalog Produk
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Pesanan Terbaru -->
+                    <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
+                        <div class="px-5 py-4 border-b border-line dark:border-white/10 flex items-center justify-between gap-3">
+                            <h2 class="font-serif text-xl text-pine dark:text-white">Pesanan Terbaru</h2>
+                            <button type="button" data-goto="pesanan" class="text-sm font-semibold text-amberAccent hover:underline">Semua Pesanan &rarr;</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-soft/70 dark:bg-white/5 text-muted dark:text-white/60 border-b border-line dark:border-white/10">
+                                    <tr>
+                                        <th class="px-5 py-3 font-medium">Klien</th>
+                                        <th class="px-5 py-3 font-medium">Produk / Layanan</th>
+                                        <th class="px-5 py-3 font-medium">Nominal</th>
+                                        <th class="px-5 py-3 font-medium">Status</th>
+                                        <th class="px-5 py-3 font-medium text-right">Tanggal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-orders-body" class="divide-y divide-line dark:divide-white/10">
+                                    <!-- Dirender via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. HALAMAN PESANAN -->
+                <section id="page-pesanan" class="hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2" id="order-filter-group">
+                            <button type="button" data-status="all" class="order-filter-btn px-3.5 py-1.5 rounded-lg bg-forest dark:bg-amberAccent text-white text-xs sm:text-sm font-medium transition">Semua</button>
+                            <button type="button" data-status="Baru" class="order-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-muted dark:text-white/75 hover:border-amberAccent text-xs sm:text-sm font-medium transition">Baru</button>
+                            <button type="button" data-status="Proses" class="order-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-muted dark:text-white/75 hover:border-amberAccent text-xs sm:text-sm font-medium transition">Proses</button>
+                            <button type="button" data-status="Selesai" class="order-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-muted dark:text-white/75 hover:border-amberAccent text-xs sm:text-sm font-medium transition">Selesai</button>
+                        </div>
+                        <input type="search" id="orders-search-input" placeholder="Cari kode, klien, produk..."
+                            class="h-10 px-3.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent sm:w-64">
+                    </div>
+
+                    <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-soft/70 dark:bg-white/5 text-muted dark:text-white/60 border-b border-line dark:border-white/10">
+                                    <tr>
+                                        <th class="px-5 py-3.5 font-medium">Kode</th>
+                                        <th class="px-5 py-3.5 font-medium">Klien</th>
+                                        <th class="px-5 py-3.5 font-medium">Produk</th>
+                                        <th class="px-5 py-3.5 font-medium">Nominal</th>
+                                        <th class="px-5 py-3.5 font-medium">Status</th>
+                                        <th class="px-5 py-3.5 font-medium">Tanggal</th>
+                                        <th class="px-5 py-3.5 font-medium text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-orders-body" class="divide-y divide-line dark:divide-white/10">
+                                    <!-- Dirender via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. HALAMAN KATALOG PRODUK -->
+                <section id="page-produk" class="hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="text-sm text-muted dark:text-white/70">Kelola produk yang tampil di Katalog Produk halaman utama.</p>
+                        <button type="button" id="open-product-modal-btn"
+                            class="self-start sm:self-auto px-4 py-2.5 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-sm font-semibold transition">
+                            + Tambah Produk
+                        </button>
+                    </div>
+
+                    <div id="admin-product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                        <!-- Dirender via JS -->
+                    </div>
+                </section>
+
+                <!-- 4. HALAMAN LAYANAN ONLINE -->
+                <section id="page-layanan" class="hidden space-y-5">
+                    <p class="text-sm text-muted dark:text-white/70">Atur status operasional layanan online berbasis web (Gratis &amp; Berlangganan).</p>
+                    <div id="admin-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Dirender via JS -->
+                    </div>
+                </section>
+
+                <!-- 5. HALAMAN ULASAN & FAQ -->
+                <section id="page-ulasan" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Daftar Ulasan -->
+                        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-serif text-xl text-pine dark:text-white">Ulasan Pelanggan</h2>
+                                <span class="text-xs font-medium text-muted dark:text-white/60">3 aktif</span>
+                            </div>
+                            <div class="divide-y divide-line dark:divide-white/10 text-sm">
+                                <div class="py-3.5">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-semibold text-pine dark:text-white">Rina Kusuma</span>
+                                        <span class="text-xs text-amberAccent font-semibold">5.0 ★</span>
+                                    </div>
+                                    <p class="text-xs text-muted dark:text-white/60 mb-1.5">Pemilik Kopi Senja</p>
+                                    <p class="text-muted dark:text-white/75 leading-relaxed">&ldquo;Sejak memakai RiskPOS, laporan penjualan harian di 2 cabang kami selesai otomatis.&rdquo;</p>
+                                </div>
+                                <div class="py-3.5">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-semibold text-pine dark:text-white">Dedi Pratama</span>
+                                        <span class="text-xs text-amberAccent font-semibold">5.0 ★</span>
+                                    </div>
+                                    <p class="text-xs text-muted dark:text-white/60 mb-1.5">Koordinator BK, SMP Harapan</p>
+                                    <p class="text-muted dark:text-white/75 leading-relaxed">&ldquo;RiskBK sangat membantu guru BK mendokumentasikan catatan siswa dengan rapi dan aman.&rdquo;</p>
+                                </div>
+                                <div class="py-3.5">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-semibold text-pine dark:text-white">Hendra Wijaya</span>
+                                        <span class="text-xs text-amberAccent font-semibold">5.0 ★</span>
+                                    </div>
+                                    <p class="text-xs text-muted dark:text-white/60 mb-1.5">Manajer Logistik, CV Nusantara</p>
+                                    <p class="text-muted dark:text-white/75 leading-relaxed">&ldquo;Selisih stok gudang berkurang drastis setelah pindah ke RiskStock.&rdquo;</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daftar FAQ -->
+                        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-serif text-xl text-pine dark:text-white">Pertanyaan Umum (FAQ)</h2>
+                                <span class="text-xs font-medium text-muted dark:text-white/60">4 item</span>
+                            </div>
+                            <div class="divide-y divide-line dark:divide-white/10 text-sm">
+                                <div class="py-3.5">
+                                    <p class="font-medium text-pine dark:text-white mb-1">Apakah aplikasi di Katalog Produk bisa disesuaikan?</p>
+                                    <p class="text-xs text-muted dark:text-white/70 leading-relaxed">Bisa. Setiap produk siap pakai dapat disesuaikan alur kerja dan hak aksesnya.</p>
+                                </div>
+                                <div class="py-3.5">
+                                    <p class="font-medium text-pine dark:text-white mb-1">Apa bedanya Layanan Online Gratis dan Berlangganan?</p>
+                                    <p class="text-xs text-muted dark:text-white/70 leading-relaxed">Layanan gratis langsung dipakai di browser; layanan berlangganan mencakup penyimpanan terkelola dan dukungan rutin.</p>
+                                </div>
+                                <div class="py-3.5">
+                                    <p class="font-medium text-pine dark:text-white mb-1">Bagaimana alur pemesanan produk atau aplikasi kustom?</p>
+                                    <p class="text-xs text-muted dark:text-white/70 leading-relaxed">Bisa melalui keranjang produk atau formulir konsultasi yang langsung terhubung ke WhatsApp.</p>
+                                </div>
+                                <div class="py-3.5">
+                                    <p class="font-medium text-pine dark:text-white mb-1">Apakah tersedia panduan setelah serah terima?</p>
+                                    <p class="text-xs text-muted dark:text-white/70 leading-relaxed">Ya, setiap pemesanan dilengkapi panduan penggunaan dan dukungan konsultasi awal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. HALAMAN PENGATURAN -->
+                <section id="page-pengaturan" class="hidden max-w-2xl space-y-5">
+                    <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-6 sm:p-7">
+                        <h2 class="font-serif text-2xl text-pine dark:text-white mb-1">Pengaturan Website</h2>
+                        <p class="text-sm text-muted dark:text-white/70 mb-6">Konfigurasi identitas studio dan nomor WhatsApp tujuan pemesanan.</p>
+
+                        <form id="settings-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="set-brand" class="block text-sm font-medium text-pine dark:text-white/90 mb-1.5">Nama Brand</label>
+                                    <input type="text" id="set-brand" value="Projekrisk"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-soft/60 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                                </div>
+                                <div>
+                                    <label for="set-wa" class="block text-sm font-medium text-pine dark:text-white/90 mb-1.5">Nomor WhatsApp Admin</label>
+                                    <input type="tel" id="set-wa" value="6281234567890"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-soft/60 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="set-email" class="block text-sm font-medium text-pine dark:text-white/90 mb-1.5">Email Resmi</label>
+                                <input type="email" id="set-email" value="admin@projekrisk.id"
+                                    class="w-full px-3.5 py-2.5 rounded-lg bg-soft/60 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                            </div>
+
+                            <div class="flex items-center justify-between py-3 px-4 rounded-lg bg-soft/60 dark:bg-white/5 border border-line dark:border-white/10">
+                                <div>
+                                    <p class="text-sm font-medium text-pine dark:text-white">Terima Pesanan Kustom</p>
+                                    <p class="text-xs text-muted dark:text-white/60">Tampilkan formulir konsultasi di halaman utama.</p>
+                                </div>
+                                <input type="checkbox" checked class="w-4 h-4 accent-amberAccent rounded cursor-pointer">
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit"
+                                    class="px-6 py-2.5 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-sm font-semibold transition">
+                                    Simpan Perubahan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Pesanan (Bottom Sheet di Mobile) -->
+    <div id="order-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-xs">
+        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+            <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <button type="button" id="close-order-modal" aria-label="Tutup"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
+                &times;
+            </button>
+            <h3 class="font-serif text-2xl text-pine dark:text-white mb-1">Catat Pesanan Baru</h3>
+            <p class="text-sm text-muted dark:text-white/70 mb-5">Tambahkan pesanan yang masuk dari WhatsApp.</p>
+
+            <form id="add-order-form" class="space-y-4">
+                <div>
+                    <label for="new-order-client" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nama Klien / Instansi *</label>
+                    <input type="text" id="new-order-client" required placeholder="Contoh: Toko Sinar Jaya"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-soft/50 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                </div>
+                <div>
+                    <label for="new-order-product" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Produk / Layanan *</label>
+                    <select id="new-order-product"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                        <option value="RiskPOS Kasir & Stok">RiskPOS Kasir &amp; Stok</option>
+                        <option value="RiskAbsen Kehadiran">RiskAbsen Kehadiran</option>
+                        <option value="RiskMed Klinik">RiskMed Klinik</option>
+                        <option value="RiskStock Gudang">RiskStock Gudang</option>
+                        <option value="RiskDelivery Armada">RiskDelivery Armada</option>
+                        <option value="RiskEdu Sekolah">RiskEdu Sekolah</option>
+                        <option value="RiskBK (Langganan)">RiskBK (Langganan)</option>
+                        <option value="RiskSmart (Langganan)">RiskSmart (Langganan)</option>
+                        <option value="Aplikasi Kustom">Aplikasi Kustom</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="new-order-price" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nominal *</label>
+                        <input type="text" id="new-order-price" required placeholder="Rp 2.000.000"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-soft/50 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                    </div>
+                    <div>
+                        <label for="new-order-status" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Status</label>
+                        <select id="new-order-status"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                            <option value="Baru">Baru</option>
+                            <option value="Proses">Proses</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-order-modal"
+                        class="px-4 py-2 rounded-lg border border-line dark:border-white/15 text-sm font-medium text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-sm font-semibold transition">
+                        Simpan Pesanan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Produk (Bottom Sheet di Mobile) -->
+    <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-xs">
+        <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-t-2xl sm:rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+            <div class="w-10 h-1 bg-line dark:bg-white/20 rounded-full mx-auto mb-4 sm:hidden"></div>
+            <button type="button" id="close-product-modal" aria-label="Tutup"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
+                &times;
+            </button>
+            <h3 class="font-serif text-2xl text-pine dark:text-white mb-1">Tambah Produk</h3>
+            <p class="text-sm text-muted dark:text-white/70 mb-5">Tambahkan aplikasi baru ke Katalog Produk.</p>
+
+            <form id="add-product-form" class="space-y-4">
+                <div>
+                    <label for="new-prod-name" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Nama Produk *</label>
+                    <input type="text" id="new-prod-name" required placeholder="Contoh: RiskHR Payroll"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-soft/50 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="new-prod-price" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Harga Utama *</label>
+                        <input type="text" id="new-prod-price" required placeholder="Rp 2.500.000"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-soft/50 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                    </div>
+                    <div>
+                        <label for="new-prod-badge" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Label Badge</label>
+                        <select id="new-prod-badge"
+                            class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-sm text-pine dark:text-white focus:outline-none focus:border-amberAccent">
+                            <option value="TERBARU">TERBARU</option>
+                            <option value="PRE-ORDER">PRE-ORDER</option>
+                            <option value="">Tanpa Badge</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="new-prod-tagline" class="block text-sm font-medium text-pine dark:text-white/90 mb-1">Deskripsi Singkat *</label>
+                    <textarea id="new-prod-tagline" rows="2" required placeholder="Fungsi utama aplikasi..."
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-soft/50 dark:bg-white/5 border border-line dark:border-white/15 text-sm text-pine dark:text-white resize-none focus:outline-none focus:border-amberAccent"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-product-modal"
+                        class="px-4 py-2 rounded-lg border border-line dark:border-white/15 text-sm font-medium text-muted dark:text-white/70 hover:text-pine dark:hover:text-white transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-lg bg-amberAccent hover:bg-amber-600 text-white text-sm font-semibold transition">
+                        Tambahkan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-forest dark:bg-amberAccent text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-lg border border-white/10">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // Data Awal (selaras dengan website-v2.html)
+        const orders = [
+            { id: "ORD-206", client: "Kopi Senja", product: "RiskPOS Kasir & Stok", price: "Rp 1.800.000", status: "Baru", date: "21 Des 2026" },
+            { id: "ORD-205", client: "SMP Harapan", product: "RiskBK (Langganan)", price: "Rp 1.200.000", status: "Baru", date: "20 Des 2026" },
+            { id: "ORD-204", client: "Klinik Sehat Mandiri", product: "RiskMed Klinik", price: "Rp 3.500.000", status: "Proses", date: "18 Des 2026" },
+            { id: "ORD-203", client: "CV Nusantara", product: "RiskStock Gudang", price: "Rp 1.800.000", status: "Selesai", date: "16 Des 2026" },
+            { id: "ORD-202", client: "Logistik Cepat", product: "RiskDelivery Armada", price: "Rp 4.000.000", status: "Proses", date: "14 Des 2026" },
+            { id: "ORD-201", client: "SMA Cendekia", product: "RiskEdu Sekolah", price: "Rp 3.500.000", status: "Selesai", date: "10 Des 2026" }
+        ];
+
+        const products = [
+            {
+                code: "PR-01",
+                name: "RiskPOS Kasir & Stok",
+                badge: "PRE-ORDER",
+                thumbnail: "https://images.pexels.com/photos/4968630/pexels-photo-4968630.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: "Kasir, pencatatan penjualan, dan kendali stok terpadu.",
+                price: "Tanya Harga",
+                originalPrice: null
+            },
+            {
+                code: "PR-02",
+                name: "RiskAbsen Kehadiran",
+                badge: null,
+                thumbnail: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: "Kehadiran, jadwal shift, dan pengajuan izin karyawan.",
+                price: "Rp 2.000.000",
+                originalPrice: null
+            },
+            {
+                code: "PR-03",
+                name: "RiskMed Klinik",
+                badge: "TERBARU",
+                thumbnail: "https://images.pexels.com/photos/40568/medical-appointment-doctor-healthcare-40568.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: "Antrean, rekam medis, dan stok farmasi klinik.",
+                price: "Rp 3.500.000",
+                originalPrice: "Rp 4.200.000"
+            },
+            {
+                code: "PR-04",
+                name: "RiskStock Gudang",
+                badge: "TERBARU",
+                thumbnail: "https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: "Kontrol inventori gudang, mutasi barang, dan pemasok.",
+                price: "Rp 1.800.000",
+                originalPrice: "Rp 2.300.000"
+            },
+            {
+                code: "PR-05",
+                name: "RiskDelivery Armada",
+                badge: "PRE-ORDER",
+                thumbnail: "https://images.pexels.com/photos/4391470/pexels-photo-4391470.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: "Armada pengantaran, status kiriman, dan setoran kurir.",
+                price: "Rp 4.000.000",
+                originalPrice: "Rp 4.800.000"
+            },
+            {
+                code: "PR-06",
+                name: "RiskEdu Sekolah",
+                badge: "TERBARU",
+                thumbnail: "https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: "Administrasi terpadu untuk sekolah dan lembaga pendidikan.",
+                price: "Rp 2.500.000",
+                originalPrice: "Rp 3.100.000"
+            }
+        ];
+
+        const onlineServices = [
+            { name: "RiskPDF", type: "Gratis", active: true, tagline: "Kumpulan alat pengolahan PDF cepat langsung dari browser." },
+            { name: "RiskBK", type: "Berlangganan", active: true, tagline: "Aplikasi Bimbingan Konseling sekolah untuk catatan dan laporan." },
+            { name: "RiskSmart", type: "Berlangganan", active: true, tagline: "Administrasi sekolah terpadu untuk data siswa dan persuratan." },
+            { name: "RiskQR", type: "Gratis", active: true, tagline: "Pembuat QR Code praktis untuk tautan, dokumen, dan identitas." }
+        ];
+
+        const pageTitles = {
+            ringkasan: "Ringkasan",
+            pesanan: "Pesanan",
+            produk: "Katalog Produk",
+            layanan: "Layanan Online",
+            ulasan: "Ulasan & FAQ",
+            pengaturan: "Pengaturan"
+        };
+
+        let activeOrderFilter = "all";
+
+        function getStatusClass(status) {
+            if (status === "Baru") return "bg-amberAccent/15 text-amberAccent";
+            if (status === "Proses") return "bg-latestBrown/15 text-latestBrown dark:bg-white/10 dark:text-white";
+            return "bg-preorderGreen/20 text-preorderGreen";
+        }
+
+        function updateKPIs() {
+            document.getElementById("kpi-total-orders").textContent = orders.length;
+            document.getElementById("kpi-total-products").textContent = products.length;
+            document.getElementById("kpi-total-services").textContent = onlineServices.length;
+            const newCount = orders.filter(o => o.status === "Baru").length;
+            const badge = document.getElementById("sidebar-new-orders");
+            badge.textContent = newCount;
+            badge.classList.toggle("hidden", newCount === 0);
+        }
+
+        function renderRecentOrders() {
+            const tbody = document.getElementById("recent-orders-body");
+            tbody.innerHTML = orders.slice(0, 4).map(o => `
+                <tr class="hover:bg-soft/50 dark:hover:bg-white/5 transition">
+                    <td class="px-5 py-3.5 font-medium text-pine dark:text-white">${o.client}</td>
+                    <td class="px-5 py-3.5 text-muted dark:text-white/70">${o.product}</td>
+                    <td class="px-5 py-3.5 font-medium text-pine dark:text-white">${o.price}</td>
+                    <td class="px-5 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusClass(o.status)}">${o.status}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right text-muted dark:text-white/60">${o.date}</td>
+                </tr>
+            `).join("");
+        }
+
+        function renderAllOrders() {
+            const q = (document.getElementById("orders-search-input").value || "").trim().toLowerCase();
+            const tbody = document.getElementById("all-orders-body");
+            const filtered = orders.filter(o => {
+                const matchStatus = activeOrderFilter === "all" || o.status === activeOrderFilter;
+                const matchSearch = !q || o.id.toLowerCase().includes(q) || o.client.toLowerCase().includes(q) || o.product.toLowerCase().includes(q);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-5 py-10 text-center text-muted dark:text-white/60">Tidak ada pesanan yang cocok.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(o => `
+                <tr class="hover:bg-soft/50 dark:hover:bg-white/5 transition">
+                    <td class="px-5 py-3.5 font-medium text-muted dark:text-white/60">${o.id}</td>
+                    <td class="px-5 py-3.5 font-medium text-pine dark:text-white">${o.client}</td>
+                    <td class="px-5 py-3.5 text-muted dark:text-white/75">${o.product}</td>
+                    <td class="px-5 py-3.5 font-medium text-pine dark:text-white">${o.price}</td>
+                    <td class="px-5 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusClass(o.status)}">${o.status}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-muted dark:text-white/60">${o.date}</td>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                        <button type="button" data-cycle="${o.id}" class="text-xs font-semibold text-amberAccent hover:underline mr-3">Ubah Status</button>
+                        <button type="button" data-delete-order="${o.id}" class="text-xs font-medium text-muted hover:text-rose-600">Hapus</button>
+                    </td>
+                </tr>
+            `).join("");
+
+            tbody.querySelectorAll("[data-cycle]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const order = orders.find(x => x.id === btn.dataset.cycle);
+                    if (!order) return;
+                    const flow = ["Baru", "Proses", "Selesai"];
+                    order.status = flow[(flow.indexOf(order.status) + 1) % flow.length];
+                    updateKPIs();
+                    renderRecentOrders();
+                    renderAllOrders();
+                    showToast(`Status ${order.id} diubah ke ${order.status}`);
+                });
+            });
+
+            tbody.querySelectorAll("[data-delete-order]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const idx = orders.findIndex(x => x.id === btn.dataset.deleteOrder);
+                    if (idx === -1) return;
+                    const removed = orders.splice(idx, 1)[0];
+                    updateKPIs();
+                    renderRecentOrders();
+                    renderAllOrders();
+                    showToast(`Pesanan ${removed.id} dihapus`);
+                });
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("admin-product-grid");
+            grid.innerHTML = products.map((p, idx) => `
+                <article class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-4 flex flex-col justify-between gap-4">
+                    <div class="flex gap-3.5">
+                        <div class="relative w-20 h-20 rounded-lg overflow-hidden border border-line dark:border-white/10 bg-soft shrink-0">
+                            <img src="${p.thumbnail}" alt="${p.name}"
+                                onerror="this.src='https://placehold.co/200x200/F5F5F4/111827?text=${encodeURIComponent(p.name)}'"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap mb-1">
+                                <span class="text-[11px] font-medium text-muted dark:text-white/50">${p.code}</span>
+                                ${p.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase text-white ${p.badge === 'PRE-ORDER' ? 'bg-preorderGreen' : 'bg-latestBrown'}">${p.badge}</span>` : ""}
+                            </div>
+                            <h3 class="font-serif text-lg text-pine dark:text-white leading-snug truncate">${p.name}</h3>
+                            <p class="text-xs text-muted dark:text-white/65 line-clamp-2 mt-0.5">${p.tagline}</p>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-line dark:border-white/10 flex items-center justify-between gap-2">
+                        <div>
+                            ${p.originalPrice ? `<span class="text-[11px] text-muted dark:text-white/45 line-through block leading-tight">${p.originalPrice}</span>` : ""}
+                            <span class="text-sm font-bold text-pine dark:text-white">${p.price}</span>
+                        </div>
+                        <button type="button" data-delete-prod="${idx}"
+                            class="px-3 py-1.5 rounded-lg border border-line dark:border-white/15 text-xs font-medium text-muted dark:text-white/70 hover:border-rose-500 hover:text-rose-500 transition">
+                            Hapus
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+
+            grid.querySelectorAll("[data-delete-prod]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const removed = products.splice(Number(btn.dataset.deleteProd), 1)[0];
+                    updateKPIs();
+                    renderProducts();
+                    showToast(`${removed.name} dihapus dari katalog`);
+                });
+            });
+        }
+
+        function renderServices() {
+            const overviewList = document.getElementById("overview-services-list");
+            overviewList.innerHTML = onlineServices.map(s => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="font-serif text-base text-pine dark:text-white leading-tight">${s.name}</p>
+                        <p class="text-xs text-muted dark:text-white/60">${s.type}</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${s.active ? 'bg-preorderGreen/20 text-preorderGreen' : 'bg-amberAccent/15 text-amberAccent'}">
+                        ${s.active ? 'Aktif' : 'Pemeliharaan'}
+                    </span>
+                </div>
+            `).join("");
+
+            const grid = document.getElementById("admin-services-grid");
+            grid.innerHTML = onlineServices.map((s, idx) => `
+                <div class="bg-white dark:bg-forest border border-line dark:border-white/10 rounded-lg p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-xl text-pine dark:text-white leading-tight">${s.name}</h3>
+                                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${s.type === 'Gratis' ? 'bg-soft dark:bg-white/10 text-pine dark:text-white border border-line dark:border-white/15' : 'bg-amberAccent text-white'}">
+                                    ${s.type}
+                                </span>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full mt-1.5 ${s.active ? 'bg-preorderGreen' : 'bg-amberAccent'}"></span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-muted dark:text-white/70 leading-relaxed">${s.tagline}</p>
+                    </div>
+                    <div class="pt-3 border-t border-line dark:border-white/10 flex items-center justify-between">
+                        <span class="text-xs font-medium text-muted dark:text-white/60">${s.active ? 'Aktif' : 'Pemeliharaan'}</span>
+                        <button type="button" data-toggle-service="${idx}"
+                            class="px-3 py-1.5 rounded-lg border border-line dark:border-white/15 text-xs font-semibold text-pine dark:text-white hover:border-amberAccent hover:text-amberAccent transition">
+                            ${s.active ? 'Nonaktifkan' : 'Aktifkan'}
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            grid.querySelectorAll("[data-toggle-service]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const srv = onlineServices[Number(btn.dataset.toggleService)];
+                    srv.active = !srv.active;
+                    renderServices();
+                    showToast(`${srv.name} diubah ke ${srv.active ? 'Aktif' : 'Pemeliharaan'}`);
+                });
+            });
+        }
+
+        // Navigasi Antar Halaman
+        function switchPage(pageKey) {
+            document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
+            const target = document.getElementById(`page-${pageKey}`);
+            if (target) target.classList.remove("hidden");
+            document.getElementById("topbar-title").textContent = pageTitles[pageKey] || "Panel Admin";
+
+            document.querySelectorAll(".nav-item").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.page === pageKey);
+            });
+            closeSidebar();
+        }
+
+        document.querySelectorAll(".nav-item").forEach(btn => {
+            btn.addEventListener("click", () => switchPage(btn.dataset.page));
+        });
+        document.querySelectorAll("[data-goto]").forEach(btn => {
+            btn.addEventListener("click", () => switchPage(btn.dataset.goto));
+        });
+
+        // Sidebar Mobile
+        const sidebarEl = document.getElementById("admin-sidebar");
+        const overlayEl = document.getElementById("sidebar-overlay");
+        function openSidebar() { sidebarEl.classList.remove("-translate-x-full"); overlayEl.classList.remove("hidden"); }
+        function closeSidebar() { sidebarEl.classList.add("-translate-x-full"); overlayEl.classList.add("hidden"); }
+        document.getElementById("open-sidebar-btn").addEventListener("click", openSidebar);
+        document.getElementById("close-sidebar-btn").addEventListener("click", closeSidebar);
+        overlayEl.addEventListener("click", closeSidebar);
+
+        // Mode Gelap / Terang
+        const htmlEl = document.documentElement;
+        const themeIconDark = document.getElementById("theme-icon-dark");
+        const themeIconLight = document.getElementById("theme-icon-light");
+        function syncThemeIcons() {
+            const isDark = htmlEl.classList.contains("dark");
+            themeIconDark.classList.toggle("hidden", isDark);
+            themeIconLight.classList.toggle("hidden", !isDark);
+        }
+        document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+            htmlEl.classList.toggle("dark");
+            syncThemeIcons();
+        });
+        syncThemeIcons();
+
+        // Filter & Pencarian Pesanan
+        document.querySelectorAll(".order-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".order-filter-btn").forEach(b => {
+                    b.className = "order-filter-btn px-3.5 py-1.5 rounded-lg bg-white dark:bg-forest border border-line dark:border-white/15 text-muted dark:text-white/75 hover:border-amberAccent text-xs sm:text-sm font-medium transition";
+                });
+                btn.className = "order-filter-btn px-3.5 py-1.5 rounded-lg bg-forest dark:bg-amberAccent text-white text-xs sm:text-sm font-medium transition";
+                activeOrderFilter = btn.dataset.status;
+                renderAllOrders();
+            });
+        });
+
+        document.getElementById("orders-search-input").addEventListener("input", renderAllOrders);
+        document.getElementById("global-search").addEventListener("input", (e) => {
+            document.getElementById("orders-search-input").value = e.target.value;
+            if (e.target.value.trim().length > 0) {
+                switchPage("pesanan");
+            }
+            renderAllOrders();
+        });
+
+        // Modal Pesanan Baru
+        const orderModal = document.getElementById("order-modal");
+        function openOrderModal() { orderModal.classList.remove("hidden"); orderModal.classList.add("flex"); }
+        function closeOrderModal() { orderModal.classList.add("hidden"); orderModal.classList.remove("flex"); }
+        document.getElementById("open-order-modal-btn").addEventListener("click", openOrderModal);
+        document.getElementById("close-order-modal").addEventListener("click", closeOrderModal);
+        document.getElementById("cancel-order-modal").addEventListener("click", closeOrderModal);
+        orderModal.addEventListener("click", (e) => { if (e.target === orderModal) closeOrderModal(); });
+
+        document.getElementById("add-order-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nextId = `ORD-${207 + orders.length}`;
+            orders.unshift({
+                id: nextId,
+                client: document.getElementById("new-order-client").value.trim(),
+                product: document.getElementById("new-order-product").value,
+                price: document.getElementById("new-order-price").value.trim(),
+                status: document.getElementById("new-order-status").value,
+                date: "Hari ini"
+            });
+            e.target.reset();
+            closeOrderModal();
+            updateKPIs();
+            renderRecentOrders();
+            renderAllOrders();
+            showToast(`Pesanan ${nextId} berhasil dicatat`);
+        });
+
+        // Modal Produk Baru
+        const productModal = document.getElementById("product-modal");
+        function openProductModal() { productModal.classList.remove("hidden"); productModal.classList.add("flex"); }
+        function closeProductModal() { productModal.classList.add("hidden"); productModal.classList.remove("flex"); }
+        document.getElementById("open-product-modal-btn").addEventListener("click", openProductModal);
+        document.getElementById("close-product-modal").addEventListener("click", closeProductModal);
+        document.getElementById("cancel-product-modal").addEventListener("click", closeProductModal);
+        productModal.addEventListener("click", (e) => { if (e.target === productModal) closeProductModal(); });
+
+        document.getElementById("add-product-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const code = `PR-0${products.length + 1}`;
+            const badgeVal = document.getElementById("new-prod-badge").value;
+            products.unshift({
+                code,
+                name: document.getElementById("new-prod-name").value.trim(),
+                badge: badgeVal || null,
+                thumbnail: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400",
+                tagline: document.getElementById("new-prod-tagline").value.trim(),
+                price: document.getElementById("new-prod-price").value.trim(),
+                originalPrice: null
+            });
+            e.target.reset();
+            closeProductModal();
+            updateKPIs();
+            renderProducts();
+            showToast("Produk baru berhasil ditambahkan");
+        });
+
+        // Form Pengaturan
+        document.getElementById("settings-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            showToast("Pengaturan website berhasil disimpan");
+        });
+
+        // Toast Notifikasi
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 2500);
+        }
+
+        // Inisialisasi
+        updateKPIs();
+        renderRecentOrders();
+        renderAllOrders();
+        renderProducts();
+        renderServices();
+    </script>
+</body>
+</html>

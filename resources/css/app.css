@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
+@source '../js/**/*.js';
+
+@theme {
+    --font-serif: "DM Serif Display", Georgia, serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --color-canvas: #FFFFFF;
+    --color-soft: #F5F5F4;
+    --color-line: #E5E7EB;
+    --color-pine: #111827;
+    --color-forest: #11211B;
+    --color-forestDeep: #0B1410;
+    --color-muted: #525866;
+    --color-amberAccent: #D97706;
+    --color-preorderGreen: #7FA37A;
+    --color-latestBrown: #5C4B43;
+}
+
+body {
+    background-color: #FFFFFF;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+}
+
+html.dark body {
+    background-color: #0B1410;
+    color: #F3F4F6;
+}
+
+.admin-body-bg {
+    background-color: #F5F5F4;
+    color: #111827;
+}
+
+html.dark .admin-body-bg {
+    background-color: #0B1410;
+    color: #F3F4F6;
+}
+
+.line-input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #D1D5DB;
+    color: #111827;
+    border-radius: 0;
+    transition: border-color 0.2s ease;
+}
+
+.line-input:focus {
+    outline: none;
+    border-bottom-color: #D97706;
+}
+
+html.dark .line-input {
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+    color: #F3F4F6;
+}
+
+.nav-item.active {
+    background-color: rgba(217, 119, 6, 0.16);
+    color: #FFFFFF;
+    border-color: rgba(217, 119, 6, 0.4);
+}
+
+.nav-item.active svg {
+    color: #D97706;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalPanelUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop.flex {
+    animation: modalFadeIn 0.22s ease-out forwards;
+}
+
+.modal-backdrop.flex > div {
+    animation: modalPanelUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastSlideUp {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#toast:not(.hidden) {
+    animation: toastSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.faq-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease;
+    opacity: 0;
+}
+
+.faq-item[data-open="true"] .faq-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.faq-inner {
+    overflow: hidden;
+}
+
+.faq-item[data-open="true"] .faq-icon {
+    transform: rotate(45deg);
+}
+
+.table-collapse-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.22s ease;
+    opacity: 0;
+}
+
+.table-collapse-body[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.table-collapse-inner {
+    overflow: hidden;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 #F5F5F4;
+}
+
+html.dark * {
+    scrollbar-color: #2A4037 #0B1410;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F5F5F4;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+    border-radius: 9999px;
+    border: 2px solid #F5F5F4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #D97706;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #0B1410;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background-color: #2A4037;
+    border: 2px solid #0B1410;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #D97706;
+}
+
+.rich-editor ul,
+.rich-content ul,
+.guide-content ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.rich-editor ol,
+.rich-content ol,
+.guide-content ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.rich-editor li,
+.rich-content li,
+.guide-content li {
+    margin: 0.25rem 0;
+}
+
+.rich-editor u,
+.rich-content u,
+.guide-content u {
+    text-decoration: underline;
+}
+
+.rich-content p {
+    margin: 0.4rem 0;
+}
+
+.rich-editor:empty:before {
+    content: attr(data-placeholder);
+    color: #9CA3AF;
+    pointer-events: none;
+}

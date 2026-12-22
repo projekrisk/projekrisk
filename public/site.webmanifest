@@ -1,0 +1,21 @@
+{
+  "name": "Projekrisk — Sistem & Aplikasi",
+  "short_name": "Projekrisk",
+  "description": "Sistem dan aplikasi bisnis siap pakai serta layanan web profesional di Indonesia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11211B",
+  "theme_color": "#11211B",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

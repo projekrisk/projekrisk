@@ -1,0 +1,10 @@
+{
+    "dm serif display": {
+        "normal": "dm_serif_display_normal_e51bea73b0a68ac1293eb108922234e4"
+    },
+    "inter": {
+        "normal": "C:\\laragon\\www\\projekrisk\\storage\\fonts\/inter_normal_84351e5595f3f92c53b26c27430ea8e3",
+        "600": "C:\\laragon\\www\\projekrisk\\storage\\fonts\/inter_600_dba98f6016b21bdf3c7d03b2f194997a",
+        "bold": "inter_bold_6cc001c4d6c0692ae7324077f5e14c91"
+    }
+}
